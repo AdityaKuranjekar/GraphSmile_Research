@@ -148,6 +148,8 @@ parser.add_argument('--depth_ce', type=float, default=0.0,
                     help='p6: weight of hard-label cross-entropy on the exits (deep supervision); 0 = off')
 parser.add_argument('--depth_exits', type=int, nargs='+', default=None,
                     help='p6: which layer counts get an exit head (default: 1..L-1)')
+parser.add_argument('--depth_ramp', type=int, default=0,
+                    help='p8b: ramp the depth_sd/depth_ce weights linearly from 0 to full over this many epochs; 0 = off')
 parser.add_argument('--teacher_path', default='',
                     help='p7 (KD idea C): pickle written by --dump_teacher (vid -> sen/emo logits, H)')
 parser.add_argument('--sft_soft', type=float, default=0.0,
@@ -433,6 +435,10 @@ def main(local_rank):
     all_f1_sft, all_acc_sft = [], []
 
     for epoch in range(n_epochs):
+        if args.depth_ramp > 0:
+            scale = min(1.0, epoch / args.depth_ramp)
+            (model.module if hasattr(model, 'module') else model).depth_scale = scale
+            kd['depth_ce'] = args.depth_ce * scale
         if args.dataset == 'MELD':
             trainset = MELDDataset_BERT(MELD_path)
         elif args.dataset == 'IEMOCAP':

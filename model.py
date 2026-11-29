@@ -109,6 +109,7 @@ class GraphSmile(nn.Module):
         self.depth_sd = getattr(args, 'depth_sd', 0.0)
         self.depth_ce = getattr(args, 'depth_ce', 0.0)
         self.depth_on = self.depth_sd > 0 or self.depth_ce > 0
+        self.depth_scale = 1.0  # set per epoch by run.py --depth_ramp
         if self.depth_on:
             n_layers = args.heter_n_layers
             if len(set(n_layers)) != 1 or args.no_res:
@@ -205,7 +206,7 @@ class GraphSmile(nn.Module):
                 p_t = F.softmax(logit_emo.detach() / T, -1)
                 kd = sum(F.kl_div(F.log_softmax(z / T, -1), p_t, reduction='batchmean')
                          for z in exit_logits) / len(exit_logits)
-                d = self.depth_sd * T * T * kd
+                d = self.depth_sd * self.depth_scale * T * T * kd
                 self.sd_loss = d if self.sd_loss is None else self.sd_loss + d
         if self.sd_loss is not None:
             extras['sd_loss'] = self.sd_loss
