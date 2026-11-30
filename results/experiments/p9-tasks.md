@@ -12,6 +12,7 @@ Common facts:
 - Do not edit tracked code over SSH. Edit locally, commit, push, then `git pull` in the worktree.
 - `run.py` on the server needs the local IEMOCAP_path patch (copy it from `GS_p6/run.py`, do not commit it).
 - Never `pkill -f` a pattern that also matches your own ssh command.
+- In a new worktree run `mkdir -p results/logs results/experiments results/logits` before launching.
 
 ---
 
@@ -28,7 +29,7 @@ Common facts:
 
 ## Aditya: C confirm + ensemble (4 workers)
 
-Worktree: `/DATA/rashmi_2521cs34/GS_p6` (already set up). Job file `scripts/p9_aditya.jobs`:
+Worktree: `/DATA/rashmi_2521cs34/GS_p9_aditya` (branch `aditya/p9`; `GS_p6` keeps its old untracked results). Job file `scripts/p9_aditya.jobs` (teacher paths are absolute):
 
 ```
 p9_base_clean_seed{S}|--seed {S} --clean_valid --select_on valid --save_logits results/logits/p9_base_clean_seed{S}.npz
@@ -38,7 +39,7 @@ p9_rel1000_paper_seed{S}|--rel_kd 1000 --teacher_path teachers/p6_base_clean_see
 p9_rel300_clean_seed{S}|--rel_kd 300 ...   (seeds 1, 2, 2024 only)
 p9_rel3000_clean_seed{S}|--rel_kd 3000 ... (seeds 1, 2, 2024 only)
 ```
-26 runs. Launch: `WT=/DATA/rashmi_2521cs34/GS_p6 setsid nohup bash scripts/p6_queue.sh scripts/p9_aditya.jobs 4 > p9_aditya.out 2>&1 < /dev/null & disown`
+26 runs. Launch: `WT=/DATA/rashmi_2521cs34/GS_p9_aditya setsid nohup bash scripts/p6_queue.sh scripts/p9_aditya.jobs 4 > p9_aditya.out 2>&1 < /dev/null & disown`
 
 Done when: `python scripts/p6_summary.py` shows rel1000 with n=5 on clean and paper, and
 `python scripts/p9_ensemble.py p9_base_clean p9_base_paper p9_rel1000_clean p9_rel1000_paper` prints.
@@ -65,7 +66,8 @@ Launch with `WT=/DATA/rashmi_2521cs34/GS_p9_prasanna ... p9_prasanna.jobs 2`.
 ## Soma: A retest at paper config, A + C, B rows (2 workers)
 
 No new code (A flags `--branch_sd`, `--sd_tau` already exist). Worktree: reuse
-`/DATA/rashmi_2521cs34/GS_p8b`, `git pull` the shared branch after Step 0.
+`/DATA/rashmi_2521cs34/GS_p8b` on a new branch `soma/p9-A` from `origin/experiments/p6-depth-soft-sdp`
+(the shared branch itself is checked out in `GS_p6`, so git will not check it out twice).
 Job file `scripts/p9_soma.jobs` (13 runs):
 ```
 p9_A_clean_seed{S}|--branch_sd 1 --sd_tau 2 --seed {S} --clean_valid --select_on valid --save_logits results/logits/p9_A_clean_seed{S}.npz
