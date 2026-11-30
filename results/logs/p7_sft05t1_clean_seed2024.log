@@ -1,0 +1,804 @@
+Namespace(no_cuda=False, gpu='3', port='18410', classify='emotion', lr=0.0001, l2=0.001, batch_size=16, epochs=120, tensorboard=False, modals='tva', dataset='IEMOCAP', textf_mode='textf0', conv_fpo=[3, 1, 1], hidden_dim=512, no_res=False, no_fcres=False, no_seg=False, win=[17, 17], heter_n_layers=[7, 7, 7], drop=0.2, shift_win=19, loss_type='emo_sen_sft', lambd=[1.0, 1.0, 0.7], seed=2024, select_on='valid', clean_valid=True, class_weight=False, branch_sd=0.0, branch_mkl=0.0, sd_tau=2.0, depth_sd=0.0, depth_ce=0.0, depth_exits=None, teacher_path='teachers/p6_base_clean_seed2024.pk', sft_soft=0.5, sft_tau=1.0, sft_target='differ', rel_kd=0.0, dump_teacher='', out_json='results/experiments/p7_sft05t1_clean_seed2024.json')
+torch.cuda.is_available(): True
+not args.no_cuda: True
+Use 1 GPUs
+INFO:torch.distributed.distributed_c10d:Added key: store_based_barrier_key:1 to store for rank: 0
+INFO:torch.distributed.distributed_c10d:Rank 0: Completed store-based barrier for key:store_based_barrier_key:1 with 1 nodes.
+[W reducer.cpp:1300] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+Running main(**args) on rank 0.
+split: 108 train dialogues, 12 valid dialogues, 0 valid dialogues also in train (clean_valid=True)
+teacher: teachers/p6_base_clean_seed2024.pk (120 dialogues)
+epoch: 1, train_loss: 3.1575, train_acc_emo: 30.65, train_f1_emo: 25.91, valid_loss: 3.1031, valid_acc_emo: 26.2, valid_f1_emo: 18.0
+test_loss: 3.0412, test_acc_emo: 30.99, test_f1_emo: 21.52, test_acc_sen: 49.04, test_f1_sen: 32.28, test_acc_sft: 72.4, test_f1_sft: 60.81, total time: 45.91 sec, 2026-11-17 12:54:32
+----------------------------------------------------------------------------------------------------
+epoch: 2, train_loss: 2.8286, train_acc_emo: 39.18, train_f1_emo: 30.63, valid_loss: 2.8441, valid_acc_emo: 36.3, valid_f1_emo: 32.12
+test_loss: 2.8057, test_acc_emo: 35.98, test_f1_emo: 28.54, test_acc_sen: 49.11, test_f1_sen: 32.41, test_acc_sft: 72.4, test_f1_sft: 60.81, total time: 38.14 sec, 2026-11-17 12:55:11
+----------------------------------------------------------------------------------------------------
+Allocated Memory: 313.37 MB
+Reserved Memory: 1404.00 MB
+All Memory: 1717.37 MB
+epoch: 3, train_loss: 2.5064, train_acc_emo: 48.68, train_f1_emo: 43.37, valid_loss: 2.4235, valid_acc_emo: 52.86, valid_f1_emo: 51.35
+test_loss: 2.4518, test_acc_emo: 52.25, test_f1_emo: 49.21, test_acc_sen: 68.58, test_f1_sen: 62.05, test_acc_sft: 72.4, test_f1_sft: 60.81, total time: 38.04 sec, 2026-11-17 12:55:49
+----------------------------------------------------------------------------------------------------
+epoch: 4, train_loss: 2.134, train_acc_emo: 57.75, train_f1_emo: 54.01, valid_loss: 2.0102, valid_acc_emo: 61.14, valid_f1_emo: 58.85
+test_loss: 2.036, test_acc_emo: 59.21, test_f1_emo: 56.51, test_acc_sen: 77.94, test_f1_sen: 75.24, test_acc_sft: 72.4, test_f1_sft: 60.81, total time: 43.27 sec, 2026-11-17 12:56:33
+----------------------------------------------------------------------------------------------------
+epoch: 5, train_loss: 1.8698, train_acc_emo: 61.17, train_f1_emo: 58.47, valid_loss: 1.8946, valid_acc_emo: 62.35, valid_f1_emo: 60.17
+test_loss: 1.8394, test_acc_emo: 62.54, test_f1_emo: 61.41, test_acc_sen: 80.65, test_f1_sen: 79.11, test_acc_sft: 70.04, test_f1_sft: 61.47, total time: 44.63 sec, 2026-11-17 12:57:17
+----------------------------------------------------------------------------------------------------
+epoch: 6, train_loss: 1.7386, train_acc_emo: 64.5, train_f1_emo: 64.01, valid_loss: 1.7657, valid_acc_emo: 64.76, valid_f1_emo: 64.42
+test_loss: 1.7937, test_acc_emo: 61.92, test_f1_emo: 62.41, test_acc_sen: 81.08, test_f1_sen: 80.6, test_acc_sft: 68.78, test_f1_sft: 62.41, total time: 42.49 sec, 2026-11-17 12:58:00
+----------------------------------------------------------------------------------------------------
+epoch: 7, train_loss: 1.6483, train_acc_emo: 67.08, train_f1_emo: 66.64, valid_loss: 1.6424, valid_acc_emo: 69.58, valid_f1_emo: 67.75
+test_loss: 1.7331, test_acc_emo: 65.37, test_f1_emo: 64.24, test_acc_sen: 80.47, test_f1_sen: 80.44, test_acc_sft: 67.94, test_f1_sft: 63.64, total time: 45.11 sec, 2026-11-17 12:58:45
+----------------------------------------------------------------------------------------------------
+epoch: 8, train_loss: 1.5784, train_acc_emo: 68.25, train_f1_emo: 67.44, valid_loss: 1.611, valid_acc_emo: 71.23, valid_f1_emo: 70.16
+test_loss: 1.7076, test_acc_emo: 65.5, test_f1_emo: 65.14, test_acc_sen: 81.27, test_f1_sen: 81.08, test_acc_sft: 68.04, test_f1_sft: 65.13, total time: 44.07 sec, 2026-11-17 12:59:30
+----------------------------------------------------------------------------------------------------
+epoch: 9, train_loss: 1.5342, train_acc_emo: 70.03, train_f1_emo: 69.8, valid_loss: 1.602, valid_acc_emo: 70.93, valid_f1_emo: 69.92
+test_loss: 1.693, test_acc_emo: 65.43, test_f1_emo: 65.34, test_acc_sen: 81.15, test_f1_sen: 81.01, test_acc_sft: 68.2, test_f1_sft: 65.38, total time: 44.87 sec, 2026-11-17 13:00:15
+----------------------------------------------------------------------------------------------------
+epoch: 10, train_loss: 1.494, train_acc_emo: 70.97, train_f1_emo: 70.68, valid_loss: 1.5598, valid_acc_emo: 72.29, valid_f1_emo: 71.27
+test_loss: 1.669, test_acc_emo: 66.54, test_f1_emo: 66.2, test_acc_sen: 81.64, test_f1_sen: 81.71, test_acc_sft: 68.22, test_f1_sft: 66.23, total time: 43.97 sec, 2026-11-17 13:00:59
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.4783    0.3056    0.3729       144
+           1     0.8178    0.7510    0.7830       245
+           2     0.5968    0.6901    0.6401       384
+           3     0.6845    0.6765    0.6805       170
+           4     0.7409    0.7458    0.7433       299
+           5     0.6336    0.6535    0.6434       381
+
+    accuracy                         0.6654      1623
+   macro avg     0.6586    0.6371    0.6439      1623
+weighted avg     0.6640    0.6654    0.6620      1623
+
+[[ 44   9  26   0  63   2]
+ [  4 184  27   2   0  28]
+ [ 10  19 265  16  11  63]
+ [  0   1   6 115   0  48]
+ [ 33   0  40   0 223   3]
+ [  1  12  80  35   4 249]]
+              precision    recall  f1-score   support
+
+           0     0.8468    0.8681    0.8573       796
+           1     0.6496    0.6615    0.6555       384
+           2     0.9135    0.8578    0.8847       443
+
+    accuracy                         0.8164      1623
+   macro avg     0.8033    0.7958    0.7992      1623
+weighted avg     0.8183    0.8164    0.8171      1623
+
+[[691  93  12]
+ [106 254  24]
+ [ 19  44 380]]
+----------------------------------------------------------------------------------------------------
+epoch: 11, train_loss: 1.4546, train_acc_emo: 72.13, train_f1_emo: 71.93, valid_loss: 1.5528, valid_acc_emo: 71.23, valid_f1_emo: 70.62
+test_loss: 1.6649, test_acc_emo: 66.24, test_f1_emo: 66.22, test_acc_sen: 81.39, test_f1_sen: 81.42, test_acc_sft: 68.24, test_f1_sft: 66.33, total time: 45.48 sec, 2026-11-17 13:01:45
+----------------------------------------------------------------------------------------------------
+epoch: 12, train_loss: 1.4208, train_acc_emo: 72.99, train_f1_emo: 72.86, valid_loss: 1.5307, valid_acc_emo: 72.74, valid_f1_emo: 71.88
+test_loss: 1.6455, test_acc_emo: 66.85, test_f1_emo: 66.6, test_acc_sen: 81.45, test_f1_sen: 81.51, test_acc_sft: 68.36, test_f1_sft: 66.54, total time: 43.77 sec, 2026-11-17 13:02:29
+----------------------------------------------------------------------------------------------------
+epoch: 13, train_loss: 1.3884, train_acc_emo: 73.88, train_f1_emo: 73.72, valid_loss: 1.5284, valid_acc_emo: 71.69, valid_f1_emo: 71.34
+test_loss: 1.6439, test_acc_emo: 67.34, test_f1_emo: 67.34, test_acc_sen: 81.76, test_f1_sen: 81.81, test_acc_sft: 68.4, test_f1_sft: 66.67, total time: 44.71 sec, 2026-11-17 13:03:14
+----------------------------------------------------------------------------------------------------
+epoch: 14, train_loss: 1.3579, train_acc_emo: 74.7, train_f1_emo: 74.57, valid_loss: 1.5133, valid_acc_emo: 72.29, valid_f1_emo: 71.87
+test_loss: 1.6296, test_acc_emo: 67.65, test_f1_emo: 67.51, test_acc_sen: 81.82, test_f1_sen: 81.87, test_acc_sft: 68.41, test_f1_sft: 66.82, total time: 47.6 sec, 2026-11-17 13:04:02
+----------------------------------------------------------------------------------------------------
+epoch: 15, train_loss: 1.3264, train_acc_emo: 75.67, train_f1_emo: 75.55, valid_loss: 1.505, valid_acc_emo: 72.74, valid_f1_emo: 72.45
+test_loss: 1.6273, test_acc_emo: 67.71, test_f1_emo: 67.66, test_acc_sen: 81.7, test_f1_sen: 81.74, test_acc_sft: 68.35, test_f1_sft: 67.03, total time: 44.46 sec, 2026-11-17 13:04:46
+----------------------------------------------------------------------------------------------------
+epoch: 16, train_loss: 1.2973, train_acc_emo: 76.68, train_f1_emo: 76.57, valid_loss: 1.4994, valid_acc_emo: 73.49, valid_f1_emo: 73.2
+test_loss: 1.6196, test_acc_emo: 67.71, test_f1_emo: 67.66, test_acc_sen: 81.95, test_f1_sen: 81.97, test_acc_sft: 68.21, test_f1_sft: 66.97, total time: 44.03 sec, 2026-11-17 13:05:31
+----------------------------------------------------------------------------------------------------
+epoch: 17, train_loss: 1.2676, train_acc_emo: 77.48, train_f1_emo: 77.39, valid_loss: 1.4979, valid_acc_emo: 73.49, valid_f1_emo: 73.26
+test_loss: 1.6131, test_acc_emo: 68.02, test_f1_emo: 68.0, test_acc_sen: 81.95, test_f1_sen: 81.95, test_acc_sft: 68.23, test_f1_sft: 66.95, total time: 46.8 sec, 2026-11-17 13:06:18
+----------------------------------------------------------------------------------------------------
+epoch: 18, train_loss: 1.2387, train_acc_emo: 78.47, train_f1_emo: 78.4, valid_loss: 1.4986, valid_acc_emo: 72.14, valid_f1_emo: 71.87
+test_loss: 1.6098, test_acc_emo: 68.45, test_f1_emo: 68.41, test_acc_sen: 82.38, test_f1_sen: 82.33, test_acc_sft: 68.24, test_f1_sft: 66.88, total time: 48.68 sec, 2026-11-17 13:07:07
+----------------------------------------------------------------------------------------------------
+epoch: 19, train_loss: 1.2098, train_acc_emo: 79.4, train_f1_emo: 79.35, valid_loss: 1.4992, valid_acc_emo: 71.69, valid_f1_emo: 71.44
+test_loss: 1.6074, test_acc_emo: 68.76, test_f1_emo: 68.74, test_acc_sen: 82.62, test_f1_sen: 82.6, test_acc_sft: 68.21, test_f1_sft: 66.93, total time: 42.91 sec, 2026-11-17 13:07:50
+----------------------------------------------------------------------------------------------------
+epoch: 20, train_loss: 1.18, train_acc_emo: 80.08, train_f1_emo: 80.04, valid_loss: 1.4998, valid_acc_emo: 72.14, valid_f1_emo: 71.97
+test_loss: 1.6065, test_acc_emo: 68.95, test_f1_emo: 68.91, test_acc_sen: 82.56, test_f1_sen: 82.54, test_acc_sft: 68.22, test_f1_sft: 67.22, total time: 44.57 sec, 2026-11-17 13:08:35
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5304    0.4236    0.4710       144
+           1     0.8274    0.7633    0.7941       245
+           2     0.6301    0.6875    0.6575       384
+           3     0.6982    0.6941    0.6962       170
+           4     0.7730    0.7291    0.7504       299
+           5     0.6214    0.6719    0.6456       381
+
+    accuracy                         0.6802      1623
+   macro avg     0.6801    0.6616    0.6691      1623
+weighted avg     0.6825    0.6802    0.6800      1623
+
+[[ 61   9  21   0  50   3]
+ [  5 187  19   2   0  32]
+ [ 14  19 264  11   7  69]
+ [  0   0   6 118   0  46]
+ [ 35   0  40   0 218   6]
+ [  0  11  69  38   7 256]]
+              precision    recall  f1-score   support
+
+           0     0.8470    0.8832    0.8647       796
+           1     0.6597    0.6562    0.6580       384
+           2     0.9124    0.8465    0.8782       443
+
+    accuracy                         0.8195      1623
+   macro avg     0.8064    0.7953    0.8003      1623
+weighted avg     0.8205    0.8195    0.8195      1623
+
+[[703  82  11]
+ [107 252  25]
+ [ 20  48 375]]
+----------------------------------------------------------------------------------------------------
+epoch: 21, train_loss: 1.1497, train_acc_emo: 80.86, train_f1_emo: 80.83, valid_loss: 1.5033, valid_acc_emo: 72.14, valid_f1_emo: 71.99
+test_loss: 1.6088, test_acc_emo: 69.32, test_f1_emo: 69.21, test_acc_sen: 82.44, test_f1_sen: 82.4, test_acc_sft: 68.11, test_f1_sft: 67.41, total time: 44.91 sec, 2026-11-17 13:09:20
+----------------------------------------------------------------------------------------------------
+epoch: 22, train_loss: 1.1198, train_acc_emo: 81.95, train_f1_emo: 81.92, valid_loss: 1.507, valid_acc_emo: 71.84, valid_f1_emo: 71.68
+test_loss: 1.6191, test_acc_emo: 69.62, test_f1_emo: 69.54, test_acc_sen: 82.26, test_f1_sen: 82.23, test_acc_sft: 67.89, test_f1_sft: 67.78, total time: 48.77 sec, 2026-11-17 13:10:09
+----------------------------------------------------------------------------------------------------
+epoch: 23, train_loss: 1.0888, train_acc_emo: 82.51, train_f1_emo: 82.48, valid_loss: 1.5168, valid_acc_emo: 71.69, valid_f1_emo: 71.59
+test_loss: 1.6286, test_acc_emo: 69.19, test_f1_emo: 69.2, test_acc_sen: 82.5, test_f1_sen: 82.53, test_acc_sft: 67.58, test_f1_sft: 67.58, total time: 44.38 sec, 2026-11-17 13:10:54
+----------------------------------------------------------------------------------------------------
+epoch: 24, train_loss: 1.056, train_acc_emo: 83.31, train_f1_emo: 83.29, valid_loss: 1.5294, valid_acc_emo: 71.08, valid_f1_emo: 71.13
+test_loss: 1.6361, test_acc_emo: 69.01, test_f1_emo: 69.08, test_acc_sen: 82.62, test_f1_sen: 82.68, test_acc_sft: 67.2, test_f1_sft: 67.45, total time: 37.18 sec, 2026-11-17 13:11:31
+----------------------------------------------------------------------------------------------------
+epoch: 25, train_loss: 1.0252, train_acc_emo: 84.07, train_f1_emo: 84.06, valid_loss: 1.5486, valid_acc_emo: 70.48, valid_f1_emo: 70.62
+test_loss: 1.6357, test_acc_emo: 68.82, test_f1_emo: 68.92, test_acc_sen: 82.26, test_f1_sen: 82.17, test_acc_sft: 67.14, test_f1_sft: 67.42, total time: 45.67 sec, 2026-11-17 13:12:17
+----------------------------------------------------------------------------------------------------
+epoch: 26, train_loss: 0.9962, train_acc_emo: 84.96, train_f1_emo: 84.95, valid_loss: 1.574, valid_acc_emo: 69.88, valid_f1_emo: 70.16
+test_loss: 1.6545, test_acc_emo: 68.7, test_f1_emo: 68.9, test_acc_sen: 82.32, test_f1_sen: 82.08, test_acc_sft: 65.44, test_f1_sft: 66.69, total time: 45.73 sec, 2026-11-17 13:13:03
+----------------------------------------------------------------------------------------------------
+epoch: 27, train_loss: 0.9782, train_acc_emo: 85.45, train_f1_emo: 85.41, valid_loss: 1.6376, valid_acc_emo: 68.07, valid_f1_emo: 68.39
+test_loss: 1.6486, test_acc_emo: 68.82, test_f1_emo: 69.04, test_acc_sen: 82.93, test_f1_sen: 82.41, test_acc_sft: 67.33, test_f1_sft: 67.82, total time: 44.79 sec, 2026-11-17 13:13:48
+----------------------------------------------------------------------------------------------------
+epoch: 28, train_loss: 0.9725, train_acc_emo: 85.46, train_f1_emo: 85.43, valid_loss: 1.5701, valid_acc_emo: 69.28, valid_f1_emo: 69.81
+test_loss: 1.7007, test_acc_emo: 67.41, test_f1_emo: 67.7, test_acc_sen: 82.26, test_f1_sen: 82.25, test_acc_sft: 66.78, test_f1_sft: 66.65, total time: 42.99 sec, 2026-11-17 13:14:31
+----------------------------------------------------------------------------------------------------
+epoch: 29, train_loss: 1.0429, train_acc_emo: 83.81, train_f1_emo: 83.84, valid_loss: 1.7125, valid_acc_emo: 69.43, valid_f1_emo: 69.6
+test_loss: 2.1182, test_acc_emo: 64.08, test_f1_emo: 64.2, test_acc_sen: 75.23, test_f1_sen: 76.61, test_acc_sft: 58.39, test_f1_sft: 60.36, total time: 45.94 sec, 2026-11-17 13:15:18
+----------------------------------------------------------------------------------------------------
+epoch: 30, train_loss: 1.2468, train_acc_emo: 80.61, train_f1_emo: 80.65, valid_loss: 1.9302, valid_acc_emo: 67.62, valid_f1_emo: 66.97
+test_loss: 1.8667, test_acc_emo: 65.74, test_f1_emo: 65.15, test_acc_sen: 82.01, test_f1_sen: 81.08, test_acc_sft: 70.6, test_f1_sft: 64.7, total time: 44.5 sec, 2026-11-17 13:16:02
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5304    0.4236    0.4710       144
+           1     0.8274    0.7633    0.7941       245
+           2     0.6301    0.6875    0.6575       384
+           3     0.6982    0.6941    0.6962       170
+           4     0.7730    0.7291    0.7504       299
+           5     0.6214    0.6719    0.6456       381
+
+    accuracy                         0.6802      1623
+   macro avg     0.6801    0.6616    0.6691      1623
+weighted avg     0.6825    0.6802    0.6800      1623
+
+[[ 61   9  21   0  50   3]
+ [  5 187  19   2   0  32]
+ [ 14  19 264  11   7  69]
+ [  0   0   6 118   0  46]
+ [ 35   0  40   0 218   6]
+ [  0  11  69  38   7 256]]
+              precision    recall  f1-score   support
+
+           0     0.8470    0.8832    0.8647       796
+           1     0.6597    0.6562    0.6580       384
+           2     0.9124    0.8465    0.8782       443
+
+    accuracy                         0.8195      1623
+   macro avg     0.8064    0.7953    0.8003      1623
+weighted avg     0.8205    0.8195    0.8195      1623
+
+[[703  82  11]
+ [107 252  25]
+ [ 20  48 375]]
+----------------------------------------------------------------------------------------------------
+epoch: 31, train_loss: 1.2055, train_acc_emo: 79.48, train_f1_emo: 79.44, valid_loss: 1.5998, valid_acc_emo: 73.49, valid_f1_emo: 72.52
+test_loss: 1.6992, test_acc_emo: 68.76, test_f1_emo: 68.01, test_acc_sen: 81.58, test_f1_sen: 81.88, test_acc_sft: 70.23, test_f1_sft: 69.8, total time: 46.03 sec, 2026-11-17 13:16:49
+----------------------------------------------------------------------------------------------------
+epoch: 32, train_loss: 1.0766, train_acc_emo: 81.54, train_f1_emo: 81.52, valid_loss: 1.6175, valid_acc_emo: 68.22, valid_f1_emo: 68.39
+test_loss: 1.8165, test_acc_emo: 63.65, test_f1_emo: 63.6, test_acc_sen: 80.78, test_f1_sen: 81.48, test_acc_sft: 70.16, test_f1_sft: 68.86, total time: 47.78 sec, 2026-11-17 13:17:37
+----------------------------------------------------------------------------------------------------
+epoch: 33, train_loss: 1.0371, train_acc_emo: 83.75, train_f1_emo: 83.74, valid_loss: 1.4734, valid_acc_emo: 72.74, valid_f1_emo: 72.27
+test_loss: 1.6279, test_acc_emo: 68.88, test_f1_emo: 68.6, test_acc_sen: 82.13, test_f1_sen: 82.41, test_acc_sft: 68.5, test_f1_sft: 68.71, total time: 45.52 sec, 2026-11-17 13:18:22
+----------------------------------------------------------------------------------------------------
+epoch: 34, train_loss: 0.974, train_acc_emo: 85.58, train_f1_emo: 85.53, valid_loss: 1.5218, valid_acc_emo: 71.54, valid_f1_emo: 71.32
+test_loss: 1.592, test_acc_emo: 68.64, test_f1_emo: 68.59, test_acc_sen: 82.75, test_f1_sen: 82.86, test_acc_sft: 69.16, test_f1_sft: 67.31, total time: 40.08 sec, 2026-11-17 13:19:03
+----------------------------------------------------------------------------------------------------
+epoch: 35, train_loss: 0.9497, train_acc_emo: 86.2, train_f1_emo: 86.2, valid_loss: 1.5383, valid_acc_emo: 70.78, valid_f1_emo: 71.09
+test_loss: 1.6653, test_acc_emo: 68.08, test_f1_emo: 68.35, test_acc_sen: 82.07, test_f1_sen: 82.6, test_acc_sft: 67.55, test_f1_sft: 67.95, total time: 37.73 sec, 2026-11-17 13:19:41
+----------------------------------------------------------------------------------------------------
+epoch: 36, train_loss: 0.9211, train_acc_emo: 87.14, train_f1_emo: 87.11, valid_loss: 1.5007, valid_acc_emo: 71.99, valid_f1_emo: 72.0
+test_loss: 1.6734, test_acc_emo: 69.25, test_f1_emo: 69.23, test_acc_sen: 82.38, test_f1_sen: 82.85, test_acc_sft: 66.65, test_f1_sft: 67.92, total time: 43.7 sec, 2026-11-17 13:20:25
+----------------------------------------------------------------------------------------------------
+epoch: 37, train_loss: 0.8925, train_acc_emo: 87.7, train_f1_emo: 87.7, valid_loss: 1.5155, valid_acc_emo: 72.44, valid_f1_emo: 72.48
+test_loss: 1.6491, test_acc_emo: 68.7, test_f1_emo: 68.74, test_acc_sen: 82.32, test_f1_sen: 82.67, test_acc_sft: 68.17, test_f1_sft: 68.7, total time: 44.06 sec, 2026-11-17 13:21:09
+----------------------------------------------------------------------------------------------------
+epoch: 38, train_loss: 0.8708, train_acc_emo: 88.15, train_f1_emo: 88.13, valid_loss: 1.5015, valid_acc_emo: 71.69, valid_f1_emo: 71.49
+test_loss: 1.6614, test_acc_emo: 69.25, test_f1_emo: 69.14, test_acc_sen: 82.32, test_f1_sen: 82.76, test_acc_sft: 67.86, test_f1_sft: 68.46, total time: 42.99 sec, 2026-11-17 13:21:52
+----------------------------------------------------------------------------------------------------
+epoch: 39, train_loss: 0.8437, train_acc_emo: 88.69, train_f1_emo: 88.68, valid_loss: 1.5271, valid_acc_emo: 71.23, valid_f1_emo: 71.35
+test_loss: 1.6763, test_acc_emo: 68.15, test_f1_emo: 68.17, test_acc_sen: 81.95, test_f1_sen: 82.39, test_acc_sft: 67.66, test_f1_sft: 68.17, total time: 41.09 sec, 2026-11-17 13:22:34
+----------------------------------------------------------------------------------------------------
+epoch: 40, train_loss: 0.8276, train_acc_emo: 89.51, train_f1_emo: 89.48, valid_loss: 1.5282, valid_acc_emo: 71.84, valid_f1_emo: 71.62
+test_loss: 1.662, test_acc_emo: 68.58, test_f1_emo: 68.4, test_acc_sen: 82.32, test_f1_sen: 82.77, test_acc_sft: 68.7, test_f1_sft: 68.61, total time: 40.78 sec, 2026-11-17 13:23:15
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5304    0.4236    0.4710       144
+           1     0.8274    0.7633    0.7941       245
+           2     0.6301    0.6875    0.6575       384
+           3     0.6982    0.6941    0.6962       170
+           4     0.7730    0.7291    0.7504       299
+           5     0.6214    0.6719    0.6456       381
+
+    accuracy                         0.6802      1623
+   macro avg     0.6801    0.6616    0.6691      1623
+weighted avg     0.6825    0.6802    0.6800      1623
+
+[[ 61   9  21   0  50   3]
+ [  5 187  19   2   0  32]
+ [ 14  19 264  11   7  69]
+ [  0   0   6 118   0  46]
+ [ 35   0  40   0 218   6]
+ [  0  11  69  38   7 256]]
+              precision    recall  f1-score   support
+
+           0     0.8470    0.8832    0.8647       796
+           1     0.6597    0.6562    0.6580       384
+           2     0.9124    0.8465    0.8782       443
+
+    accuracy                         0.8195      1623
+   macro avg     0.8064    0.7953    0.8003      1623
+weighted avg     0.8205    0.8195    0.8195      1623
+
+[[703  82  11]
+ [107 252  25]
+ [ 20  48 375]]
+----------------------------------------------------------------------------------------------------
+epoch: 41, train_loss: 0.8043, train_acc_emo: 90.36, train_f1_emo: 90.36, valid_loss: 1.529, valid_acc_emo: 71.99, valid_f1_emo: 71.78
+test_loss: 1.6696, test_acc_emo: 68.64, test_f1_emo: 68.49, test_acc_sen: 82.38, test_f1_sen: 82.77, test_acc_sft: 68.61, test_f1_sft: 67.95, total time: 40.42 sec, 2026-11-17 13:23:55
+----------------------------------------------------------------------------------------------------
+epoch: 42, train_loss: 0.7854, train_acc_emo: 90.61, train_f1_emo: 90.6, valid_loss: 1.5319, valid_acc_emo: 72.89, valid_f1_emo: 72.71
+test_loss: 1.655, test_acc_emo: 69.99, test_f1_emo: 69.86, test_acc_sen: 82.69, test_f1_sen: 83.02, test_acc_sft: 68.67, test_f1_sft: 68.48, total time: 36.97 sec, 2026-11-17 13:24:32
+----------------------------------------------------------------------------------------------------
+epoch: 43, train_loss: 0.7695, train_acc_emo: 90.52, train_f1_emo: 90.5, valid_loss: 1.5549, valid_acc_emo: 73.04, valid_f1_emo: 72.65
+test_loss: 1.6614, test_acc_emo: 70.61, test_f1_emo: 70.32, test_acc_sen: 83.43, test_f1_sen: 83.66, test_acc_sft: 67.51, test_f1_sft: 68.12, total time: 40.09 sec, 2026-11-17 13:25:13
+----------------------------------------------------------------------------------------------------
+epoch: 44, train_loss: 0.7605, train_acc_emo: 90.73, train_f1_emo: 90.71, valid_loss: 1.5536, valid_acc_emo: 72.59, valid_f1_emo: 72.23
+test_loss: 1.6672, test_acc_emo: 70.67, test_f1_emo: 70.44, test_acc_sen: 83.06, test_f1_sen: 83.17, test_acc_sft: 67.79, test_f1_sft: 68.24, total time: 41.99 sec, 2026-11-17 13:25:55
+----------------------------------------------------------------------------------------------------
+epoch: 45, train_loss: 0.7467, train_acc_emo: 91.0, train_f1_emo: 90.96, valid_loss: 1.5423, valid_acc_emo: 70.33, valid_f1_emo: 70.83
+test_loss: 1.6899, test_acc_emo: 69.44, test_f1_emo: 69.62, test_acc_sen: 82.93, test_f1_sen: 82.99, test_acc_sft: 67.21, test_f1_sft: 67.8, total time: 39.19 sec, 2026-11-17 13:26:35
+----------------------------------------------------------------------------------------------------
+epoch: 46, train_loss: 0.7248, train_acc_emo: 91.57, train_f1_emo: 91.51, valid_loss: 1.7028, valid_acc_emo: 64.01, valid_f1_emo: 64.65
+test_loss: 1.8313, test_acc_emo: 65.06, test_f1_emo: 64.86, test_acc_sen: 82.32, test_f1_sen: 82.65, test_acc_sft: 65.54, test_f1_sft: 66.83, total time: 40.83 sec, 2026-11-17 13:27:16
+----------------------------------------------------------------------------------------------------
+epoch: 47, train_loss: 0.7673, train_acc_emo: 89.7, train_f1_emo: 89.65, valid_loss: 1.5367, valid_acc_emo: 72.14, valid_f1_emo: 71.84
+test_loss: 1.7318, test_acc_emo: 68.88, test_f1_emo: 68.79, test_acc_sen: 82.62, test_f1_sen: 82.99, test_acc_sft: 67.95, test_f1_sft: 68.03, total time: 42.21 sec, 2026-11-17 13:27:58
+----------------------------------------------------------------------------------------------------
+epoch: 48, train_loss: 0.7556, train_acc_emo: 90.17, train_f1_emo: 90.16, valid_loss: 1.6751, valid_acc_emo: 73.04, valid_f1_emo: 72.4
+test_loss: 1.7062, test_acc_emo: 68.95, test_f1_emo: 67.84, test_acc_sen: 83.55, test_f1_sen: 83.75, test_acc_sft: 69.77, test_f1_sft: 68.34, total time: 36.04 sec, 2026-11-17 13:28:35
+----------------------------------------------------------------------------------------------------
+epoch: 49, train_loss: 0.729, train_acc_emo: 91.22, train_f1_emo: 91.19, valid_loss: 1.6715, valid_acc_emo: 71.84, valid_f1_emo: 71.53
+test_loss: 1.6698, test_acc_emo: 70.55, test_f1_emo: 70.25, test_acc_sen: 83.24, test_f1_sen: 83.24, test_acc_sft: 69.09, test_f1_sft: 68.96, total time: 37.88 sec, 2026-11-17 13:29:13
+----------------------------------------------------------------------------------------------------
+epoch: 50, train_loss: 0.7086, train_acc_emo: 91.84, train_f1_emo: 91.75, valid_loss: 1.6243, valid_acc_emo: 67.32, valid_f1_emo: 68.35
+test_loss: 1.8145, test_acc_emo: 65.56, test_f1_emo: 65.49, test_acc_sen: 82.69, test_f1_sen: 82.91, test_acc_sft: 65.38, test_f1_sft: 66.62, total time: 40.79 sec, 2026-11-17 13:29:54
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5304    0.4236    0.4710       144
+           1     0.8274    0.7633    0.7941       245
+           2     0.6301    0.6875    0.6575       384
+           3     0.6982    0.6941    0.6962       170
+           4     0.7730    0.7291    0.7504       299
+           5     0.6214    0.6719    0.6456       381
+
+    accuracy                         0.6802      1623
+   macro avg     0.6801    0.6616    0.6691      1623
+weighted avg     0.6825    0.6802    0.6800      1623
+
+[[ 61   9  21   0  50   3]
+ [  5 187  19   2   0  32]
+ [ 14  19 264  11   7  69]
+ [  0   0   6 118   0  46]
+ [ 35   0  40   0 218   6]
+ [  0  11  69  38   7 256]]
+              precision    recall  f1-score   support
+
+           0     0.8470    0.8832    0.8647       796
+           1     0.6597    0.6562    0.6580       384
+           2     0.9124    0.8465    0.8782       443
+
+    accuracy                         0.8195      1623
+   macro avg     0.8064    0.7953    0.8003      1623
+weighted avg     0.8205    0.8195    0.8195      1623
+
+[[703  82  11]
+ [107 252  25]
+ [ 20  48 375]]
+----------------------------------------------------------------------------------------------------
+epoch: 51, train_loss: 0.7001, train_acc_emo: 91.82, train_f1_emo: 91.8, valid_loss: 1.562, valid_acc_emo: 72.44, valid_f1_emo: 72.24
+test_loss: 1.7051, test_acc_emo: 69.38, test_f1_emo: 69.23, test_acc_sen: 82.62, test_f1_sen: 82.93, test_acc_sft: 67.52, test_f1_sft: 67.48, total time: 39.91 sec, 2026-11-17 13:30:34
+----------------------------------------------------------------------------------------------------
+epoch: 52, train_loss: 0.6767, train_acc_emo: 93.43, train_f1_emo: 93.43, valid_loss: 1.6127, valid_acc_emo: 72.14, valid_f1_emo: 72.01
+test_loss: 1.7612, test_acc_emo: 68.33, test_f1_emo: 68.25, test_acc_sen: 83.36, test_f1_sen: 83.6, test_acc_sft: 68.58, test_f1_sft: 68.8, total time: 40.17 sec, 2026-11-17 13:31:15
+----------------------------------------------------------------------------------------------------
+epoch: 53, train_loss: 0.6675, train_acc_emo: 93.57, train_f1_emo: 93.56, valid_loss: 1.587, valid_acc_emo: 69.73, valid_f1_emo: 70.2
+test_loss: 1.7158, test_acc_emo: 69.75, test_f1_emo: 69.98, test_acc_sen: 82.75, test_f1_sen: 83.02, test_acc_sft: 69.81, test_f1_sft: 69.17, total time: 38.89 sec, 2026-11-17 13:31:54
+----------------------------------------------------------------------------------------------------
+epoch: 54, train_loss: 0.6615, train_acc_emo: 94.52, train_f1_emo: 94.51, valid_loss: 1.6479, valid_acc_emo: 71.23, valid_f1_emo: 71.19
+test_loss: 1.726, test_acc_emo: 69.81, test_f1_emo: 69.78, test_acc_sen: 83.18, test_f1_sen: 83.35, test_acc_sft: 71.39, test_f1_sft: 67.61, total time: 39.86 sec, 2026-11-17 13:32:34
+----------------------------------------------------------------------------------------------------
+epoch: 55, train_loss: 0.6792, train_acc_emo: 94.0, train_f1_emo: 93.99, valid_loss: 1.6819, valid_acc_emo: 71.69, valid_f1_emo: 71.29
+test_loss: 1.8101, test_acc_emo: 68.45, test_f1_emo: 68.29, test_acc_sen: 82.01, test_f1_sen: 82.46, test_acc_sft: 70.92, test_f1_sft: 67.71, total time: 40.88 sec, 2026-11-17 13:33:15
+----------------------------------------------------------------------------------------------------
+epoch: 56, train_loss: 0.7229, train_acc_emo: 93.98, train_f1_emo: 93.98, valid_loss: 1.7508, valid_acc_emo: 70.78, valid_f1_emo: 70.64
+test_loss: 1.9462, test_acc_emo: 67.16, test_f1_emo: 67.17, test_acc_sen: 80.53, test_f1_sen: 81.32, test_acc_sft: 63.49, test_f1_sft: 65.41, total time: 41.06 sec, 2026-11-17 13:33:56
+----------------------------------------------------------------------------------------------------
+epoch: 57, train_loss: 0.7268, train_acc_emo: 93.35, train_f1_emo: 93.36, valid_loss: 1.7164, valid_acc_emo: 70.33, valid_f1_emo: 70.39
+test_loss: 2.0401, test_acc_emo: 66.67, test_f1_emo: 66.8, test_acc_sen: 78.93, test_f1_sen: 79.76, test_acc_sft: 69.26, test_f1_sft: 66.27, total time: 42.83 sec, 2026-11-17 13:34:40
+----------------------------------------------------------------------------------------------------
+epoch: 58, train_loss: 0.8812, train_acc_emo: 91.41, train_f1_emo: 91.44, valid_loss: 1.8622, valid_acc_emo: 68.67, valid_f1_emo: 68.86
+test_loss: 1.9792, test_acc_emo: 68.15, test_f1_emo: 68.28, test_acc_sen: 79.11, test_f1_sen: 80.0, test_acc_sft: 70.83, test_f1_sft: 69.01, total time: 40.56 sec, 2026-11-17 13:35:20
+----------------------------------------------------------------------------------------------------
+epoch: 59, train_loss: 0.8371, train_acc_emo: 89.58, train_f1_emo: 89.57, valid_loss: 2.2223, valid_acc_emo: 62.8, valid_f1_emo: 62.97
+test_loss: 2.518, test_acc_emo: 58.9, test_f1_emo: 58.82, test_acc_sen: 73.57, test_f1_sen: 75.11, test_acc_sft: 72.05, test_f1_sft: 66.73, total time: 40.45 sec, 2026-11-17 13:36:01
+----------------------------------------------------------------------------------------------------
+epoch: 60, train_loss: 1.0658, train_acc_emo: 83.85, train_f1_emo: 83.65, valid_loss: 2.0657, valid_acc_emo: 70.33, valid_f1_emo: 70.05
+test_loss: 2.5578, test_acc_emo: 62.72, test_f1_emo: 62.24, test_acc_sen: 70.67, test_f1_sen: 71.53, test_acc_sft: 49.34, test_f1_sft: 49.07, total time: 39.61 sec, 2026-11-17 13:36:41
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5304    0.4236    0.4710       144
+           1     0.8274    0.7633    0.7941       245
+           2     0.6301    0.6875    0.6575       384
+           3     0.6982    0.6941    0.6962       170
+           4     0.7730    0.7291    0.7504       299
+           5     0.6214    0.6719    0.6456       381
+
+    accuracy                         0.6802      1623
+   macro avg     0.6801    0.6616    0.6691      1623
+weighted avg     0.6825    0.6802    0.6800      1623
+
+[[ 61   9  21   0  50   3]
+ [  5 187  19   2   0  32]
+ [ 14  19 264  11   7  69]
+ [  0   0   6 118   0  46]
+ [ 35   0  40   0 218   6]
+ [  0  11  69  38   7 256]]
+              precision    recall  f1-score   support
+
+           0     0.8470    0.8832    0.8647       796
+           1     0.6597    0.6562    0.6580       384
+           2     0.9124    0.8465    0.8782       443
+
+    accuracy                         0.8195      1623
+   macro avg     0.8064    0.7953    0.8003      1623
+weighted avg     0.8205    0.8195    0.8195      1623
+
+[[703  82  11]
+ [107 252  25]
+ [ 20  48 375]]
+----------------------------------------------------------------------------------------------------
+epoch: 61, train_loss: 1.0606, train_acc_emo: 85.72, train_f1_emo: 85.78, valid_loss: 1.8663, valid_acc_emo: 71.99, valid_f1_emo: 71.65
+test_loss: 1.7728, test_acc_emo: 67.71, test_f1_emo: 67.42, test_acc_sen: 81.64, test_f1_sen: 80.45, test_acc_sft: 70.18, test_f1_sft: 68.35, total time: 39.1 sec, 2026-11-17 13:37:20
+----------------------------------------------------------------------------------------------------
+epoch: 62, train_loss: 0.9189, train_acc_emo: 86.55, train_f1_emo: 86.4, valid_loss: 1.6521, valid_acc_emo: 68.83, valid_f1_emo: 69.05
+test_loss: 1.7568, test_acc_emo: 66.97, test_f1_emo: 66.86, test_acc_sen: 81.95, test_f1_sen: 82.25, test_acc_sft: 71.58, test_f1_sft: 65.59, total time: 39.06 sec, 2026-11-17 13:37:59
+----------------------------------------------------------------------------------------------------
+epoch: 63, train_loss: 0.8192, train_acc_emo: 89.93, train_f1_emo: 89.93, valid_loss: 1.5476, valid_acc_emo: 72.89, valid_f1_emo: 72.75
+test_loss: 1.7113, test_acc_emo: 68.39, test_f1_emo: 68.31, test_acc_sen: 82.75, test_f1_sen: 82.93, test_acc_sft: 66.05, test_f1_sft: 67.07, total time: 39.99 sec, 2026-11-17 13:38:40
+----------------------------------------------------------------------------------------------------
+epoch: 64, train_loss: 0.7763, train_acc_emo: 91.14, train_f1_emo: 91.1, valid_loss: 1.5773, valid_acc_emo: 70.63, valid_f1_emo: 70.46
+test_loss: 1.6868, test_acc_emo: 67.71, test_f1_emo: 67.79, test_acc_sen: 81.95, test_f1_sen: 82.15, test_acc_sft: 70.45, test_f1_sft: 67.67, total time: 39.06 sec, 2026-11-17 13:39:19
+----------------------------------------------------------------------------------------------------
+epoch: 65, train_loss: 0.7413, train_acc_emo: 92.01, train_f1_emo: 92.01, valid_loss: 1.527, valid_acc_emo: 73.64, valid_f1_emo: 73.88
+test_loss: 1.6781, test_acc_emo: 68.02, test_f1_emo: 68.25, test_acc_sen: 82.26, test_f1_sen: 82.58, test_acc_sft: 67.92, test_f1_sft: 68.37, total time: 34.41 sec, 2026-11-17 13:39:54
+----------------------------------------------------------------------------------------------------
+epoch: 66, train_loss: 0.7057, train_acc_emo: 93.3, train_f1_emo: 93.28, valid_loss: 1.5389, valid_acc_emo: 74.25, valid_f1_emo: 74.07
+test_loss: 1.6329, test_acc_emo: 69.56, test_f1_emo: 69.48, test_acc_sen: 83.18, test_f1_sen: 83.29, test_acc_sft: 69.0, test_f1_sft: 68.53, total time: 34.89 sec, 2026-11-17 13:40:29
+----------------------------------------------------------------------------------------------------
+epoch: 67, train_loss: 0.6782, train_acc_emo: 93.92, train_f1_emo: 93.91, valid_loss: 1.5732, valid_acc_emo: 71.54, valid_f1_emo: 71.97
+test_loss: 1.6446, test_acc_emo: 68.58, test_f1_emo: 68.9, test_acc_sen: 83.36, test_f1_sen: 83.46, test_acc_sft: 68.94, test_f1_sft: 67.94, total time: 39.06 sec, 2026-11-17 13:41:09
+----------------------------------------------------------------------------------------------------
+epoch: 68, train_loss: 0.645, train_acc_emo: 95.16, train_f1_emo: 95.16, valid_loss: 1.5403, valid_acc_emo: 73.95, valid_f1_emo: 73.79
+test_loss: 1.666, test_acc_emo: 69.07, test_f1_emo: 69.08, test_acc_sen: 82.81, test_f1_sen: 83.09, test_acc_sft: 67.62, test_f1_sft: 68.56, total time: 36.83 sec, 2026-11-17 13:41:46
+----------------------------------------------------------------------------------------------------
+epoch: 69, train_loss: 0.621, train_acc_emo: 95.61, train_f1_emo: 95.6, valid_loss: 1.5558, valid_acc_emo: 72.44, valid_f1_emo: 72.63
+test_loss: 1.685, test_acc_emo: 69.25, test_f1_emo: 69.49, test_acc_sen: 83.12, test_f1_sen: 83.28, test_acc_sft: 67.4, test_f1_sft: 68.5, total time: 37.17 sec, 2026-11-17 13:42:23
+----------------------------------------------------------------------------------------------------
+epoch: 70, train_loss: 0.6014, train_acc_emo: 96.0, train_f1_emo: 95.99, valid_loss: 1.5678, valid_acc_emo: 73.19, valid_f1_emo: 73.2
+test_loss: 1.6786, test_acc_emo: 69.44, test_f1_emo: 69.49, test_acc_sen: 82.99, test_f1_sen: 83.25, test_acc_sft: 68.25, test_f1_sft: 68.99, total time: 35.99 sec, 2026-11-17 13:43:00
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5929    0.4653    0.5214       144
+           1     0.8186    0.7918    0.8050       245
+           2     0.6341    0.7266    0.6772       384
+           3     0.6746    0.6706    0.6726       170
+           4     0.7746    0.7358    0.7547       299
+           5     0.6711    0.6693    0.6702       381
+
+    accuracy                         0.6956      1623
+   macro avg     0.6943    0.6766    0.6835      1623
+weighted avg     0.6971    0.6956    0.6948      1623
+
+[[ 67   6  21   0  48   2]
+ [  4 194  20   4   0  23]
+ [ 11  23 279   7  10  54]
+ [  0   2  12 114   0  42]
+ [ 31   0  43   1 220   4]
+ [  0  12  65  43   6 255]]
+              precision    recall  f1-score   support
+
+           0     0.8723    0.8756    0.8740       796
+           1     0.6692    0.7005    0.6845       384
+           2     0.9100    0.8668    0.8879       443
+
+    accuracy                         0.8318      1623
+   macro avg     0.8171    0.8143    0.8154      1623
+weighted avg     0.8345    0.8318    0.8329      1623
+
+[[697  87  12]
+ [ 89 269  26]
+ [ 13  46 384]]
+----------------------------------------------------------------------------------------------------
+epoch: 71, train_loss: 0.5823, train_acc_emo: 96.56, train_f1_emo: 96.56, valid_loss: 1.5837, valid_acc_emo: 72.14, valid_f1_emo: 72.26
+test_loss: 1.7045, test_acc_emo: 69.32, test_f1_emo: 69.52, test_acc_sen: 82.75, test_f1_sen: 83.05, test_acc_sft: 67.71, test_f1_sft: 68.5, total time: 33.62 sec, 2026-11-17 13:43:33
+----------------------------------------------------------------------------------------------------
+epoch: 72, train_loss: 0.5704, train_acc_emo: 96.72, train_f1_emo: 96.71, valid_loss: 1.6012, valid_acc_emo: 72.44, valid_f1_emo: 72.49
+test_loss: 1.7101, test_acc_emo: 69.44, test_f1_emo: 69.58, test_acc_sen: 82.87, test_f1_sen: 83.09, test_acc_sft: 67.59, test_f1_sft: 68.64, total time: 33.97 sec, 2026-11-17 13:44:08
+----------------------------------------------------------------------------------------------------
+epoch: 73, train_loss: 0.557, train_acc_emo: 97.34, train_f1_emo: 97.33, valid_loss: 1.6145, valid_acc_emo: 72.14, valid_f1_emo: 72.18
+test_loss: 1.7221, test_acc_emo: 69.5, test_f1_emo: 69.59, test_acc_sen: 83.18, test_f1_sen: 83.38, test_acc_sft: 66.96, test_f1_sft: 68.05, total time: 32.42 sec, 2026-11-17 13:44:40
+----------------------------------------------------------------------------------------------------
+epoch: 74, train_loss: 0.5436, train_acc_emo: 97.47, train_f1_emo: 97.47, valid_loss: 1.6432, valid_acc_emo: 71.23, valid_f1_emo: 71.29
+test_loss: 1.7276, test_acc_emo: 69.75, test_f1_emo: 69.86, test_acc_sen: 83.24, test_f1_sen: 83.4, test_acc_sft: 67.89, test_f1_sft: 68.64, total time: 32.09 sec, 2026-11-17 13:45:12
+----------------------------------------------------------------------------------------------------
+epoch: 75, train_loss: 0.5304, train_acc_emo: 97.88, train_f1_emo: 97.88, valid_loss: 1.6525, valid_acc_emo: 71.08, valid_f1_emo: 71.16
+test_loss: 1.7427, test_acc_emo: 69.19, test_f1_emo: 69.29, test_acc_sen: 83.24, test_f1_sen: 83.42, test_acc_sft: 67.73, test_f1_sft: 68.6, total time: 32.98 sec, 2026-11-17 13:45:46
+----------------------------------------------------------------------------------------------------
+epoch: 76, train_loss: 0.5191, train_acc_emo: 98.08, train_f1_emo: 98.07, valid_loss: 1.6656, valid_acc_emo: 71.23, valid_f1_emo: 71.3
+test_loss: 1.7521, test_acc_emo: 69.19, test_f1_emo: 69.27, test_acc_sen: 82.99, test_f1_sen: 83.26, test_acc_sft: 68.01, test_f1_sft: 68.63, total time: 32.73 sec, 2026-11-17 13:46:19
+----------------------------------------------------------------------------------------------------
+epoch: 77, train_loss: 0.5103, train_acc_emo: 98.29, train_f1_emo: 98.29, valid_loss: 1.6874, valid_acc_emo: 71.39, valid_f1_emo: 71.45
+test_loss: 1.7581, test_acc_emo: 69.38, test_f1_emo: 69.45, test_acc_sen: 83.18, test_f1_sen: 83.4, test_acc_sft: 68.4, test_f1_sft: 68.95, total time: 34.27 sec, 2026-11-17 13:46:53
+----------------------------------------------------------------------------------------------------
+epoch: 78, train_loss: 0.5021, train_acc_emo: 98.45, train_f1_emo: 98.44, valid_loss: 1.6967, valid_acc_emo: 71.23, valid_f1_emo: 71.3
+test_loss: 1.7717, test_acc_emo: 69.19, test_f1_emo: 69.27, test_acc_sen: 83.18, test_f1_sen: 83.42, test_acc_sft: 68.75, test_f1_sft: 69.15, total time: 31.42 sec, 2026-11-17 13:47:25
+----------------------------------------------------------------------------------------------------
+epoch: 79, train_loss: 0.4944, train_acc_emo: 98.66, train_f1_emo: 98.66, valid_loss: 1.7077, valid_acc_emo: 71.23, valid_f1_emo: 71.29
+test_loss: 1.7798, test_acc_emo: 69.19, test_f1_emo: 69.28, test_acc_sen: 83.24, test_f1_sen: 83.49, test_acc_sft: 68.56, test_f1_sft: 69.04, total time: 33.67 sec, 2026-11-17 13:47:59
+----------------------------------------------------------------------------------------------------
+epoch: 80, train_loss: 0.488, train_acc_emo: 98.74, train_f1_emo: 98.74, valid_loss: 1.7258, valid_acc_emo: 70.33, valid_f1_emo: 70.43
+test_loss: 1.7909, test_acc_emo: 69.38, test_f1_emo: 69.46, test_acc_sen: 83.12, test_f1_sen: 83.31, test_acc_sft: 68.24, test_f1_sft: 68.9, total time: 33.43 sec, 2026-11-17 13:48:33
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5929    0.4653    0.5214       144
+           1     0.8186    0.7918    0.8050       245
+           2     0.6341    0.7266    0.6772       384
+           3     0.6746    0.6706    0.6726       170
+           4     0.7746    0.7358    0.7547       299
+           5     0.6711    0.6693    0.6702       381
+
+    accuracy                         0.6956      1623
+   macro avg     0.6943    0.6766    0.6835      1623
+weighted avg     0.6971    0.6956    0.6948      1623
+
+[[ 67   6  21   0  48   2]
+ [  4 194  20   4   0  23]
+ [ 11  23 279   7  10  54]
+ [  0   2  12 114   0  42]
+ [ 31   0  43   1 220   4]
+ [  0  12  65  43   6 255]]
+              precision    recall  f1-score   support
+
+           0     0.8723    0.8756    0.8740       796
+           1     0.6692    0.7005    0.6845       384
+           2     0.9100    0.8668    0.8879       443
+
+    accuracy                         0.8318      1623
+   macro avg     0.8171    0.8143    0.8154      1623
+weighted avg     0.8345    0.8318    0.8329      1623
+
+[[697  87  12]
+ [ 89 269  26]
+ [ 13  46 384]]
+----------------------------------------------------------------------------------------------------
+epoch: 81, train_loss: 0.4819, train_acc_emo: 98.83, train_f1_emo: 98.83, valid_loss: 1.7442, valid_acc_emo: 70.93, valid_f1_emo: 71.07
+test_loss: 1.7933, test_acc_emo: 69.56, test_f1_emo: 69.66, test_acc_sen: 83.49, test_f1_sen: 83.61, test_acc_sft: 68.51, test_f1_sft: 69.06, total time: 32.96 sec, 2026-11-17 13:49:06
+----------------------------------------------------------------------------------------------------
+epoch: 82, train_loss: 0.4768, train_acc_emo: 98.91, train_f1_emo: 98.91, valid_loss: 1.7574, valid_acc_emo: 70.33, valid_f1_emo: 70.43
+test_loss: 1.7961, test_acc_emo: 69.62, test_f1_emo: 69.72, test_acc_sen: 83.3, test_f1_sen: 83.36, test_acc_sft: 68.8, test_f1_sft: 69.17, total time: 34.91 sec, 2026-11-17 13:49:41
+----------------------------------------------------------------------------------------------------
+epoch: 83, train_loss: 0.4715, train_acc_emo: 99.11, train_f1_emo: 99.11, valid_loss: 1.7841, valid_acc_emo: 70.48, valid_f1_emo: 70.56
+test_loss: 1.7973, test_acc_emo: 69.69, test_f1_emo: 69.8, test_acc_sen: 83.12, test_f1_sen: 83.1, test_acc_sft: 69.58, test_f1_sft: 69.39, total time: 33.56 sec, 2026-11-17 13:50:15
+----------------------------------------------------------------------------------------------------
+epoch: 84, train_loss: 0.4701, train_acc_emo: 99.01, train_f1_emo: 99.01, valid_loss: 1.8225, valid_acc_emo: 70.48, valid_f1_emo: 70.54
+test_loss: 1.805, test_acc_emo: 69.81, test_f1_emo: 69.91, test_acc_sen: 83.18, test_f1_sen: 83.05, test_acc_sft: 70.16, test_f1_sft: 69.41, total time: 33.33 sec, 2026-11-17 13:50:48
+----------------------------------------------------------------------------------------------------
+epoch: 85, train_loss: 0.4691, train_acc_emo: 99.03, train_f1_emo: 99.03, valid_loss: 1.8651, valid_acc_emo: 71.08, valid_f1_emo: 71.09
+test_loss: 1.8146, test_acc_emo: 69.93, test_f1_emo: 69.98, test_acc_sen: 83.06, test_f1_sen: 82.81, test_acc_sft: 70.88, test_f1_sft: 69.35, total time: 33.51 sec, 2026-11-17 13:51:22
+----------------------------------------------------------------------------------------------------
+epoch: 86, train_loss: 0.4709, train_acc_emo: 99.03, train_f1_emo: 99.03, valid_loss: 1.9101, valid_acc_emo: 70.93, valid_f1_emo: 70.81
+test_loss: 1.8308, test_acc_emo: 70.24, test_f1_emo: 70.19, test_acc_sen: 83.12, test_f1_sen: 82.84, test_acc_sft: 71.44, test_f1_sft: 69.13, total time: 35.05 sec, 2026-11-17 13:51:57
+----------------------------------------------------------------------------------------------------
+epoch: 87, train_loss: 0.4754, train_acc_emo: 98.87, train_f1_emo: 98.87, valid_loss: 1.9386, valid_acc_emo: 71.39, valid_f1_emo: 71.22
+test_loss: 1.8406, test_acc_emo: 70.3, test_f1_emo: 70.17, test_acc_sen: 83.18, test_f1_sen: 82.9, test_acc_sft: 71.44, test_f1_sft: 69.18, total time: 32.65 sec, 2026-11-17 13:52:30
+----------------------------------------------------------------------------------------------------
+epoch: 88, train_loss: 0.485, train_acc_emo: 98.23, train_f1_emo: 98.23, valid_loss: 1.9282, valid_acc_emo: 70.93, valid_f1_emo: 70.6
+test_loss: 1.8668, test_acc_emo: 70.55, test_f1_emo: 70.21, test_acc_sen: 83.3, test_f1_sen: 83.15, test_acc_sft: 68.91, test_f1_sft: 69.28, total time: 33.7 sec, 2026-11-17 13:53:04
+----------------------------------------------------------------------------------------------------
+epoch: 89, train_loss: 0.5168, train_acc_emo: 97.57, train_f1_emo: 97.57, valid_loss: 2.0068, valid_acc_emo: 71.39, valid_f1_emo: 70.77
+test_loss: 2.0281, test_acc_emo: 69.93, test_f1_emo: 69.42, test_acc_sen: 83.06, test_f1_sen: 83.39, test_acc_sft: 53.74, test_f1_sft: 55.11, total time: 31.71 sec, 2026-11-17 13:53:36
+----------------------------------------------------------------------------------------------------
+epoch: 90, train_loss: 0.6194, train_acc_emo: 94.48, train_f1_emo: 94.49, valid_loss: 2.09, valid_acc_emo: 71.23, valid_f1_emo: 70.74
+test_loss: 2.0052, test_acc_emo: 69.81, test_f1_emo: 69.42, test_acc_sen: 81.89, test_f1_sen: 82.39, test_acc_sft: 72.28, test_f1_sft: 62.87, total time: 32.91 sec, 2026-11-17 13:54:09
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5929    0.4653    0.5214       144
+           1     0.8186    0.7918    0.8050       245
+           2     0.6341    0.7266    0.6772       384
+           3     0.6746    0.6706    0.6726       170
+           4     0.7746    0.7358    0.7547       299
+           5     0.6711    0.6693    0.6702       381
+
+    accuracy                         0.6956      1623
+   macro avg     0.6943    0.6766    0.6835      1623
+weighted avg     0.6971    0.6956    0.6948      1623
+
+[[ 67   6  21   0  48   2]
+ [  4 194  20   4   0  23]
+ [ 11  23 279   7  10  54]
+ [  0   2  12 114   0  42]
+ [ 31   0  43   1 220   4]
+ [  0  12  65  43   6 255]]
+              precision    recall  f1-score   support
+
+           0     0.8723    0.8756    0.8740       796
+           1     0.6692    0.7005    0.6845       384
+           2     0.9100    0.8668    0.8879       443
+
+    accuracy                         0.8318      1623
+   macro avg     0.8171    0.8143    0.8154      1623
+weighted avg     0.8345    0.8318    0.8329      1623
+
+[[697  87  12]
+ [ 89 269  26]
+ [ 13  46 384]]
+----------------------------------------------------------------------------------------------------
+epoch: 91, train_loss: 0.6762, train_acc_emo: 91.78, train_f1_emo: 91.72, valid_loss: 2.3235, valid_acc_emo: 61.45, valid_f1_emo: 60.86
+test_loss: 2.4507, test_acc_emo: 61.98, test_f1_emo: 60.88, test_acc_sen: 78.37, test_f1_sen: 79.51, test_acc_sft: 67.24, test_f1_sft: 68.42, total time: 32.87 sec, 2026-11-17 13:54:42
+----------------------------------------------------------------------------------------------------
+epoch: 92, train_loss: 0.7491, train_acc_emo: 88.32, train_f1_emo: 88.33, valid_loss: 2.2362, valid_acc_emo: 68.37, valid_f1_emo: 66.2
+test_loss: 2.3881, test_acc_emo: 65.56, test_f1_emo: 64.98, test_acc_sen: 77.33, test_f1_sen: 78.61, test_acc_sft: 69.47, test_f1_sft: 69.05, total time: 32.78 sec, 2026-11-17 13:55:15
+----------------------------------------------------------------------------------------------------
+epoch: 93, train_loss: 0.7277, train_acc_emo: 90.58, train_f1_emo: 90.56, valid_loss: 2.1285, valid_acc_emo: 65.36, valid_f1_emo: 65.04
+test_loss: 2.2088, test_acc_emo: 65.93, test_f1_emo: 65.74, test_acc_sen: 80.28, test_f1_sen: 79.36, test_acc_sft: 56.97, test_f1_sft: 58.65, total time: 33.1 sec, 2026-11-17 13:55:49
+----------------------------------------------------------------------------------------------------
+epoch: 94, train_loss: 0.8006, train_acc_emo: 88.63, train_f1_emo: 88.59, valid_loss: 1.784, valid_acc_emo: 72.29, valid_f1_emo: 72.55
+test_loss: 1.8525, test_acc_emo: 68.76, test_f1_emo: 68.9, test_acc_sen: 82.99, test_f1_sen: 82.95, test_acc_sft: 70.79, test_f1_sft: 67.28, total time: 32.26 sec, 2026-11-17 13:56:21
+----------------------------------------------------------------------------------------------------
+epoch: 95, train_loss: 0.7338, train_acc_emo: 90.96, train_f1_emo: 90.91, valid_loss: 1.8087, valid_acc_emo: 70.78, valid_f1_emo: 70.62
+test_loss: 1.9962, test_acc_emo: 64.08, test_f1_emo: 63.69, test_acc_sen: 79.73, test_f1_sen: 80.44, test_acc_sft: 71.08, test_f1_sft: 66.79, total time: 32.25 sec, 2026-11-17 13:56:54
+----------------------------------------------------------------------------------------------------
+epoch: 96, train_loss: 0.6592, train_acc_emo: 93.65, train_f1_emo: 93.64, valid_loss: 1.7081, valid_acc_emo: 70.78, valid_f1_emo: 70.78
+test_loss: 1.9123, test_acc_emo: 68.58, test_f1_emo: 68.46, test_acc_sen: 82.69, test_f1_sen: 83.08, test_acc_sft: 61.02, test_f1_sft: 62.97, total time: 31.95 sec, 2026-11-17 13:57:26
+----------------------------------------------------------------------------------------------------
+epoch: 97, train_loss: 0.6239, train_acc_emo: 94.23, train_f1_emo: 94.23, valid_loss: 1.7378, valid_acc_emo: 70.48, valid_f1_emo: 70.39
+test_loss: 1.7691, test_acc_emo: 67.78, test_f1_emo: 67.68, test_acc_sen: 82.5, test_f1_sen: 82.7, test_acc_sft: 71.83, test_f1_sft: 64.87, total time: 32.71 sec, 2026-11-17 13:57:59
+----------------------------------------------------------------------------------------------------
+epoch: 98, train_loss: 0.5771, train_acc_emo: 96.25, train_f1_emo: 96.23, valid_loss: 1.6819, valid_acc_emo: 71.54, valid_f1_emo: 71.93
+test_loss: 1.7555, test_acc_emo: 69.38, test_f1_emo: 69.64, test_acc_sen: 82.56, test_f1_sen: 82.66, test_acc_sft: 66.97, test_f1_sft: 68.32, total time: 32.02 sec, 2026-11-17 13:58:31
+----------------------------------------------------------------------------------------------------
+epoch: 99, train_loss: 0.548, train_acc_emo: 96.89, train_f1_emo: 96.89, valid_loss: 1.6651, valid_acc_emo: 73.04, valid_f1_emo: 72.87
+test_loss: 1.7398, test_acc_emo: 68.33, test_f1_emo: 68.28, test_acc_sen: 82.44, test_f1_sen: 82.82, test_acc_sft: 69.33, test_f1_sft: 68.78, total time: 32.66 sec, 2026-11-17 13:59:04
+----------------------------------------------------------------------------------------------------
+epoch: 100, train_loss: 0.517, train_acc_emo: 97.98, train_f1_emo: 97.98, valid_loss: 1.6515, valid_acc_emo: 71.23, valid_f1_emo: 71.38
+test_loss: 1.783, test_acc_emo: 68.95, test_f1_emo: 69.16, test_acc_sen: 82.99, test_f1_sen: 83.31, test_acc_sft: 67.79, test_f1_sft: 68.69, total time: 31.87 sec, 2026-11-17 13:59:36
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5929    0.4653    0.5214       144
+           1     0.8186    0.7918    0.8050       245
+           2     0.6341    0.7266    0.6772       384
+           3     0.6746    0.6706    0.6726       170
+           4     0.7746    0.7358    0.7547       299
+           5     0.6711    0.6693    0.6702       381
+
+    accuracy                         0.6956      1623
+   macro avg     0.6943    0.6766    0.6835      1623
+weighted avg     0.6971    0.6956    0.6948      1623
+
+[[ 67   6  21   0  48   2]
+ [  4 194  20   4   0  23]
+ [ 11  23 279   7  10  54]
+ [  0   2  12 114   0  42]
+ [ 31   0  43   1 220   4]
+ [  0  12  65  43   6 255]]
+              precision    recall  f1-score   support
+
+           0     0.8723    0.8756    0.8740       796
+           1     0.6692    0.7005    0.6845       384
+           2     0.9100    0.8668    0.8879       443
+
+    accuracy                         0.8318      1623
+   macro avg     0.8171    0.8143    0.8154      1623
+weighted avg     0.8345    0.8318    0.8329      1623
+
+[[697  87  12]
+ [ 89 269  26]
+ [ 13  46 384]]
+----------------------------------------------------------------------------------------------------
+epoch: 101, train_loss: 0.4936, train_acc_emo: 98.83, train_f1_emo: 98.83, valid_loss: 1.7017, valid_acc_emo: 72.44, valid_f1_emo: 72.53
+test_loss: 1.729, test_acc_emo: 69.69, test_f1_emo: 69.79, test_acc_sen: 82.99, test_f1_sen: 83.12, test_acc_sft: 69.21, test_f1_sft: 69.12, total time: 34.42 sec, 2026-11-17 14:00:11
+----------------------------------------------------------------------------------------------------
+epoch: 102, train_loss: 0.4774, train_acc_emo: 98.97, train_f1_emo: 98.97, valid_loss: 1.6974, valid_acc_emo: 71.99, valid_f1_emo: 72.09
+test_loss: 1.7592, test_acc_emo: 68.95, test_f1_emo: 69.08, test_acc_sen: 82.75, test_f1_sen: 83.06, test_acc_sft: 70.31, test_f1_sft: 69.42, total time: 31.69 sec, 2026-11-17 14:00:43
+----------------------------------------------------------------------------------------------------
+epoch: 103, train_loss: 0.466, train_acc_emo: 98.99, train_f1_emo: 98.99, valid_loss: 1.7246, valid_acc_emo: 71.39, valid_f1_emo: 71.41
+test_loss: 1.7785, test_acc_emo: 69.19, test_f1_emo: 69.23, test_acc_sen: 83.12, test_f1_sen: 83.31, test_acc_sft: 70.31, test_f1_sft: 69.34, total time: 33.24 sec, 2026-11-17 14:01:16
+----------------------------------------------------------------------------------------------------
+epoch: 104, train_loss: 0.4518, train_acc_emo: 99.46, train_f1_emo: 99.46, valid_loss: 1.7413, valid_acc_emo: 71.08, valid_f1_emo: 71.13
+test_loss: 1.7786, test_acc_emo: 69.32, test_f1_emo: 69.39, test_acc_sen: 82.87, test_f1_sen: 83.1, test_acc_sft: 70.16, test_f1_sft: 69.34, total time: 31.58 sec, 2026-11-17 14:01:48
+----------------------------------------------------------------------------------------------------
+epoch: 105, train_loss: 0.441, train_acc_emo: 99.57, train_f1_emo: 99.57, valid_loss: 1.7584, valid_acc_emo: 71.54, valid_f1_emo: 71.66
+test_loss: 1.8064, test_acc_emo: 69.75, test_f1_emo: 69.89, test_acc_sen: 82.81, test_f1_sen: 83.09, test_acc_sft: 70.31, test_f1_sft: 69.79, total time: 30.05 sec, 2026-11-17 14:02:19
+----------------------------------------------------------------------------------------------------
+epoch: 106, train_loss: 0.4361, train_acc_emo: 99.63, train_f1_emo: 99.63, valid_loss: 1.7879, valid_acc_emo: 71.84, valid_f1_emo: 71.9
+test_loss: 1.7995, test_acc_emo: 69.87, test_f1_emo: 69.99, test_acc_sen: 83.18, test_f1_sen: 83.32, test_acc_sft: 69.65, test_f1_sft: 69.38, total time: 32.64 sec, 2026-11-17 14:02:52
+----------------------------------------------------------------------------------------------------
+epoch: 107, train_loss: 0.4305, train_acc_emo: 99.65, train_f1_emo: 99.65, valid_loss: 1.7891, valid_acc_emo: 71.84, valid_f1_emo: 71.91
+test_loss: 1.825, test_acc_emo: 69.99, test_f1_emo: 70.08, test_acc_sen: 83.12, test_f1_sen: 83.36, test_acc_sft: 69.64, test_f1_sft: 69.73, total time: 32.3 sec, 2026-11-17 14:03:24
+----------------------------------------------------------------------------------------------------
+epoch: 108, train_loss: 0.4254, train_acc_emo: 99.67, train_f1_emo: 99.67, valid_loss: 1.8077, valid_acc_emo: 70.48, valid_f1_emo: 70.56
+test_loss: 1.857, test_acc_emo: 69.56, test_f1_emo: 69.65, test_acc_sen: 82.81, test_f1_sen: 83.13, test_acc_sft: 69.66, test_f1_sft: 69.75, total time: 33.38 sec, 2026-11-17 14:03:58
+----------------------------------------------------------------------------------------------------
+epoch: 109, train_loss: 0.4222, train_acc_emo: 99.71, train_f1_emo: 99.71, valid_loss: 1.8209, valid_acc_emo: 70.93, valid_f1_emo: 70.96
+test_loss: 1.8809, test_acc_emo: 69.44, test_f1_emo: 69.44, test_acc_sen: 82.93, test_f1_sen: 83.25, test_acc_sft: 70.08, test_f1_sft: 69.9, total time: 32.04 sec, 2026-11-17 14:04:30
+----------------------------------------------------------------------------------------------------
+epoch: 110, train_loss: 0.4178, train_acc_emo: 99.71, train_f1_emo: 99.71, valid_loss: 1.8352, valid_acc_emo: 70.93, valid_f1_emo: 70.89
+test_loss: 1.8954, test_acc_emo: 69.75, test_f1_emo: 69.73, test_acc_sen: 82.93, test_f1_sen: 83.23, test_acc_sft: 69.45, test_f1_sft: 69.78, total time: 31.53 sec, 2026-11-17 14:05:02
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5929    0.4653    0.5214       144
+           1     0.8186    0.7918    0.8050       245
+           2     0.6341    0.7266    0.6772       384
+           3     0.6746    0.6706    0.6726       170
+           4     0.7746    0.7358    0.7547       299
+           5     0.6711    0.6693    0.6702       381
+
+    accuracy                         0.6956      1623
+   macro avg     0.6943    0.6766    0.6835      1623
+weighted avg     0.6971    0.6956    0.6948      1623
+
+[[ 67   6  21   0  48   2]
+ [  4 194  20   4   0  23]
+ [ 11  23 279   7  10  54]
+ [  0   2  12 114   0  42]
+ [ 31   0  43   1 220   4]
+ [  0  12  65  43   6 255]]
+              precision    recall  f1-score   support
+
+           0     0.8723    0.8756    0.8740       796
+           1     0.6692    0.7005    0.6845       384
+           2     0.9100    0.8668    0.8879       443
+
+    accuracy                         0.8318      1623
+   macro avg     0.8171    0.8143    0.8154      1623
+weighted avg     0.8345    0.8318    0.8329      1623
+
+[[697  87  12]
+ [ 89 269  26]
+ [ 13  46 384]]
+----------------------------------------------------------------------------------------------------
+epoch: 111, train_loss: 0.4127, train_acc_emo: 99.73, train_f1_emo: 99.73, valid_loss: 1.8535, valid_acc_emo: 71.39, valid_f1_emo: 71.29
+test_loss: 1.8968, test_acc_emo: 69.5, test_f1_emo: 69.5, test_acc_sen: 82.93, test_f1_sen: 83.23, test_acc_sft: 69.92, test_f1_sft: 69.82, total time: 32.85 sec, 2026-11-17 14:05:35
+----------------------------------------------------------------------------------------------------
+epoch: 112, train_loss: 0.4077, train_acc_emo: 99.83, train_f1_emo: 99.83, valid_loss: 1.8653, valid_acc_emo: 70.93, valid_f1_emo: 70.96
+test_loss: 1.8975, test_acc_emo: 69.56, test_f1_emo: 69.63, test_acc_sen: 82.93, test_f1_sen: 83.24, test_acc_sft: 69.96, test_f1_sft: 70.04, total time: 32.31 sec, 2026-11-17 14:06:08
+----------------------------------------------------------------------------------------------------
+epoch: 113, train_loss: 0.4043, train_acc_emo: 99.86, train_f1_emo: 99.86, valid_loss: 1.8971, valid_acc_emo: 71.08, valid_f1_emo: 71.2
+test_loss: 1.8861, test_acc_emo: 70.3, test_f1_emo: 70.45, test_acc_sen: 83.06, test_f1_sen: 83.28, test_acc_sft: 69.82, test_f1_sft: 69.95, total time: 31.95 sec, 2026-11-17 14:06:40
+----------------------------------------------------------------------------------------------------
+epoch: 114, train_loss: 0.4039, train_acc_emo: 99.88, train_f1_emo: 99.88, valid_loss: 1.9436, valid_acc_emo: 69.28, valid_f1_emo: 69.28
+test_loss: 1.9029, test_acc_emo: 69.75, test_f1_emo: 69.92, test_acc_sen: 82.99, test_f1_sen: 83.15, test_acc_sft: 69.51, test_f1_sft: 69.75, total time: 31.02 sec, 2026-11-17 14:07:11
+----------------------------------------------------------------------------------------------------
+epoch: 115, train_loss: 0.4054, train_acc_emo: 99.73, train_f1_emo: 99.73, valid_loss: 1.9896, valid_acc_emo: 68.67, valid_f1_emo: 68.42
+test_loss: 1.9179, test_acc_emo: 69.32, test_f1_emo: 69.47, test_acc_sen: 82.99, test_f1_sen: 83.15, test_acc_sft: 70.06, test_f1_sft: 70.1, total time: 32.19 sec, 2026-11-17 14:07:44
+----------------------------------------------------------------------------------------------------
+epoch: 116, train_loss: 0.4057, train_acc_emo: 99.61, train_f1_emo: 99.61, valid_loss: 2.0071, valid_acc_emo: 68.52, valid_f1_emo: 68.18
+test_loss: 1.9487, test_acc_emo: 69.32, test_f1_emo: 69.45, test_acc_sen: 83.12, test_f1_sen: 83.29, test_acc_sft: 69.67, test_f1_sft: 69.96, total time: 26.9 sec, 2026-11-17 14:08:11
+----------------------------------------------------------------------------------------------------
+epoch: 117, train_loss: 0.4042, train_acc_emo: 99.61, train_f1_emo: 99.61, valid_loss: 1.9829, valid_acc_emo: 69.28, valid_f1_emo: 69.25
+test_loss: 1.9396, test_acc_emo: 69.62, test_f1_emo: 69.79, test_acc_sen: 83.06, test_f1_sen: 83.25, test_acc_sft: 69.71, test_f1_sft: 69.96, total time: 43.07 sec, 2026-11-17 14:08:54
+----------------------------------------------------------------------------------------------------
+epoch: 118, train_loss: 0.405, train_acc_emo: 99.51, train_f1_emo: 99.51, valid_loss: 1.9575, valid_acc_emo: 70.78, valid_f1_emo: 70.91
+test_loss: 1.9465, test_acc_emo: 70.43, test_f1_emo: 70.59, test_acc_sen: 83.3, test_f1_sen: 83.52, test_acc_sft: 69.08, test_f1_sft: 69.6, total time: 41.74 sec, 2026-11-17 14:09:36
+----------------------------------------------------------------------------------------------------
+epoch: 119, train_loss: 0.4106, train_acc_emo: 99.3, train_f1_emo: 99.3, valid_loss: 1.9536, valid_acc_emo: 71.99, valid_f1_emo: 72.01
+test_loss: 1.9519, test_acc_emo: 70.12, test_f1_emo: 70.25, test_acc_sen: 83.18, test_f1_sen: 83.46, test_acc_sft: 70.14, test_f1_sft: 70.19, total time: 42.83 sec, 2026-11-17 14:10:19
+----------------------------------------------------------------------------------------------------
+epoch: 120, train_loss: 0.4139, train_acc_emo: 98.99, train_f1_emo: 98.99, valid_loss: 1.9558, valid_acc_emo: 71.08, valid_f1_emo: 71.08
+test_loss: 1.992, test_acc_emo: 69.56, test_f1_emo: 69.54, test_acc_sen: 82.93, test_f1_sen: 83.25, test_acc_sft: 69.6, test_f1_sft: 70.05, total time: 43.1 sec, 2026-11-17 14:11:03
+----------------------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+           0     0.5929    0.4653    0.5214       144
+           1     0.8186    0.7918    0.8050       245
+           2     0.6341    0.7266    0.6772       384
+           3     0.6746    0.6706    0.6726       170
+           4     0.7746    0.7358    0.7547       299
+           5     0.6711    0.6693    0.6702       381
+
+    accuracy                         0.6956      1623
+   macro avg     0.6943    0.6766    0.6835      1623
+weighted avg     0.6971    0.6956    0.6948      1623
+
+[[ 67   6  21   0  48   2]
+ [  4 194  20   4   0  23]
+ [ 11  23 279   7  10  54]
+ [  0   2  12 114   0  42]
+ [ 31   0  43   1 220   4]
+ [  0  12  65  43   6 255]]
+              precision    recall  f1-score   support
+
+           0     0.8723    0.8756    0.8740       796
+           1     0.6692    0.7005    0.6845       384
+           2     0.9100    0.8668    0.8879       443
+
+    accuracy                         0.8318      1623
+   macro avg     0.8171    0.8143    0.8154      1623
+weighted avg     0.8345    0.8318    0.8329      1623
+
+[[697  87  12]
+ [ 89 269  26]
+ [ 13  46 384]]
+----------------------------------------------------------------------------------------------------
+Test performance..
+Selected on valid_f1_emo, epoch 66: valid_f1_emo 74.07, Acc: 69.56, F-Score: 69.48
+RESULT_JSON {"epoch": 66, "valid_f1_emo": 74.07, "valid_acc_emo": 74.25, "valid_per_class_f1": [0.379746835443038, 0.88, 0.7173252279635258, 0.7619047619047619, 0.7906976744186046, 0.7165354330708661], "test_acc_emo": 69.56, "test_f1_emo": 69.48, "test_per_class_f1": [0.5214007782101168, 0.8049792531120332, 0.6771844660194175, 0.672566371681416, 0.7547169811320755, 0.6701708278580815], "test_confusion": [[67, 6, 21, 0, 48, 2], [4, 194, 20, 4, 0, 23], [11, 23, 279, 7, 10, 54], [0, 2, 12, 114, 0, 42], [31, 0, 43, 1, 220, 4], [0, 12, 65, 43, 6, 255]], "seed": 2024}
+              precision    recall  f1-score   support
+
+           0     0.5929    0.4653    0.5214       144
+           1     0.8186    0.7918    0.8050       245
+           2     0.6341    0.7266    0.6772       384
+           3     0.6746    0.6706    0.6726       170
+           4     0.7746    0.7358    0.7547       299
+           5     0.6711    0.6693    0.6702       381
+
+    accuracy                         0.6956      1623
+   macro avg     0.6943    0.6766    0.6835      1623
+weighted avg     0.6971    0.6956    0.6948      1623
+
+[[ 67   6  21   0  48   2]
+ [  4 194  20   4   0  23]
+ [ 11  23 279   7  10  54]
+ [  0   2  12 114   0  42]
+ [ 31   0  43   1 220   4]
+ [  0  12  65  43   6 255]]
+              precision    recall  f1-score   support
+
+           0     0.8723    0.8756    0.8740       796
+           1     0.6692    0.7005    0.6845       384
+           2     0.9100    0.8668    0.8879       443
+
+    accuracy                         0.8318      1623
+   macro avg     0.8171    0.8143    0.8154      1623
+weighted avg     0.8345    0.8318    0.8329      1623
+
+[[697  87  12]
+ [ 89 269  26]
+ [ 13  46 384]]
