@@ -27,7 +27,14 @@ decide the analysis before running).
   (`--branch_sd 1 --sd_tau 2`) so the evaluator cannot say A was tested wrongly.
 - **H5 (combine):** stack whatever passes (C + F, C + A) and then ensemble.
 
-Out for tonight: B (two independent negative results), D causal student and E graph-free student
+- **B (depth SD): done, no new runs.** Tested and reported as a negative result:
+  - Aditya, paper config L=7, 5 seeds (depth_sd 0.3 + depth_ce 0.3): clean 68.19 ± 0.64 vs 68.26, paper
+    method 71.26 ± 0.43 vs 71.61. Shallow exits did improve (layer 1: 59 to 65 WF1), but the final output did not.
+  - Soma (`soma/B-depth`, p8b), L=3 from scratch, 3 seeds: final output 1.01 ± 1.20 WF1 below an L=3 baseline.
+  - What we say: B does not raise accuracy on IEMOCAP-6. It makes the early layers usable for early exit,
+    which is a speed result, not an accuracy result. Files: `p6-p7-results.md`, `scripts/p8b_compare.py`.
+
+Out for tonight: D causal student and E graph-free student
 (built for speed, they lower accuracy by design), G LLM teacher (too slow and risky for one night).
 
 ## 3. Who runs what
@@ -45,6 +52,7 @@ own worktree and caps their own workers so the shared GPUs do not run out of mem
 | Prasanna | F winner: 5 seeds × {clean, paper}, with `--save_logits` | 7 more | 2 |
 | Soma | A retest at paper config: `--branch_sd 1 --sd_tau 2`, 5 seeds × {clean, paper} | 10 | 2 |
 | Soma | A + C: `--branch_sd 1 --sd_tau 2 --rel_kd 1000`, seeds 1/2/2024, clean | 3 | 2 |
+| Soma | B: done (see section 2). Only job is to add the B rows to the final table | 0 | - |
 | Morning | C + F combo (5 seeds × {clean, paper}) if both pass, then ensembles | 10 | all |
 
 Total about 62 runs. At about 25 min per run on shared GPUs and 8 workers, the night runs take about
