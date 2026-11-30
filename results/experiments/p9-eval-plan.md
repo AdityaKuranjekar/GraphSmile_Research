@@ -20,8 +20,8 @@ decide the analysis before running).
   does not lower the paper-method number. Also check that 300 and 3000 move in the same direction.
 - **H2 (ensemble):** averaging the softmax of the 5 seed models raises WF1 by 0.5 to 1.5 for both
   baseline and C. It is reported as an extra row ("+ 5-seed ensemble"), never as a single model.
-- **H3 (F, imbalance-aware loss):** logit adjustment (subtract τ·log class prior from the logits in the
-  emotion loss, training only) lifts Happy and WF1. Class weighting was flat before; this is a different
+- **H3 (F, imbalance-aware loss):** logit adjustment (add τ·log class prior to the logits in the
+  emotion loss, training only; Menon et al. 2021 logit-adjusted loss) lifts Happy and WF1. Class weighting was flat before; this is a different
   and usually stronger fix.
 - **H4 (A at paper config):** A was never run with the paper config. Retest the best A setting
   (`--branch_sd 1 --sd_tau 2`) so the evaluator cannot say A was tested wrongly.
