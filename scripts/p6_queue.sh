@@ -2,6 +2,8 @@
 # p6/p7 queue: IEMOCAP-6 full model (tva), paper config (L=7, shift_win 19, lambd 1 1 0.7, win 17 17).
 # Usage: p6_queue.sh JOBFILE NWORKERS. Lines: name|flags. A job naming --teacher_path waits for that file.
 source /DATA/rashmi_2521cs34/miniconda3/etc/profile.d/conda.sh; conda activate graphsmile
+# p9: cap CPU threads per run; the default (all 192 cores) made parallel runs thrash and stall.
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4} MKL_NUM_THREADS=${MKL_NUM_THREADS:-4}
 cd "${WT:-/DATA/rashmi_2521cs34/GS_p6}"
 JOBS=$1; NW=${2:-3}; LOCK=$JOBS.lock
 BASE="--classify emotion --dataset IEMOCAP --modals tva --epochs 120 --textf_mode textf0 --loss_type emo_sen_sft --lr 1e-04 --batch_size 16 --hidden_dim 512 --drop 0.2 --l2 1e-3 --heter_n_layers 7 7 7 --shift_win 19 --lambd 1.0 1.0 0.7 --win 17 17"
