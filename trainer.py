@@ -125,10 +125,17 @@ def train_or_eval_model(
         rel_loss = None
         if teacher is not None and kd.get('rel_kd', 0.0) > 0:
             # p7: similarity-preserving KD on H, per dialogue: match cos-sim matrices to the teacher's.
-            hs, ht = F.normalize(extracted_feature, dim=-1), F.normalize(t_H, dim=-1)
+            # p8c: rel_kd_center subtracts the per-dialogue mean of H (student and teacher) before the
+            # cosine; rel_kd_target 'ones' replaces the teacher matrix with all ones (collinearity control).
+            center, ones = kd.get('rel_kd_center', False), kd.get('rel_kd_target', 'teacher') == 'ones'
             terms, a = [], 0
             for n in dia_lengths:
-                terms.append(((hs[a:a + n] @ hs[a:a + n].t() - ht[a:a + n] @ ht[a:a + n].t()) ** 2).mean())
+                hs, ht = extracted_feature[a:a + n], t_H[a:a + n]
+                if center:
+                    hs, ht = hs - hs.mean(0, keepdim=True), ht - ht.mean(0, keepdim=True)
+                hs, ht = F.normalize(hs, dim=-1), F.normalize(ht, dim=-1)
+                target = torch.ones(n, n, dtype=hs.dtype, device=hs.device) if ones else ht @ ht.t()
+                terms.append(((hs @ hs.t() - target) ** 2).mean())
                 a += n
             rel_loss = kd['rel_kd'] * torch.stack(terms).mean()
 

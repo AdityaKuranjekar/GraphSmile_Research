@@ -1,0 +1,5 @@
+p8c_relc10_paper_seed1|--rel_kd 10 --rel_kd_center --teacher_path teachers/p6_base_clean_seed1.pk --seed 1
+p8c_relc10_paper_seed2|--rel_kd 10 --rel_kd_center --teacher_path teachers/p6_base_clean_seed2.pk --seed 2
+p8c_relc10_paper_seed3|--rel_kd 10 --rel_kd_center --teacher_path teachers/p6_base_clean_seed3.pk --seed 3
+p8c_relc10_paper_seed4|--rel_kd 10 --rel_kd_center --teacher_path teachers/p6_base_clean_seed4.pk --seed 4
+p8c_relc10_paper_seed2024|--rel_kd 10 --rel_kd_center --teacher_path teachers/p6_base_clean_seed2024.pk --seed 2024
