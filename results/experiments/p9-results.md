@@ -42,4 +42,4 @@ left out on purpose (speed ideas, or too risky for one night).
 |---|---|---|---|
 | Aditya | Step 0 + parity, baseline, C confirm + trend, ensembles; ran F, A, A+C, seeds 5 to 9 | GitHub | final table and slides |
 | Prasanna | F code (ported with credit), F round 1 (identical to Aditya's runs), p8c C study; p8c paper runs, code and write-up finished by Aditya | GitHub (`p8c-results.md`) | nothing |
-| Soma | B (L=3 study, `soma/B-depth`) | GitHub | B rows and A notes for the final table (see p9-soma-prompt.md) |
+| Soma | B (L=3 study, `soma/B-depth`); A and B write-up with confusion-matrix reading (`p9-soma-AB.md`) | GitHub | nothing |
