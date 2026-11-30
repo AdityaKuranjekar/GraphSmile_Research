@@ -103,7 +103,12 @@ def train_or_eval_model(
             t_H = torch.cat([torch.as_tensor(teacher[v]['H'][:n]) for v, n in zip(vids_b, dia_lengths)]).float().to(logit_emo.device)
 
         prob_emo = F.log_softmax(logit_emo, -1)
-        loss_emo = loss_function_emo(prob_emo, label_emo)
+        la = kd.get('logit_adj_shift')
+        if train and la is not None:
+            # p9 F: logit adjustment (Menon 2021), training loss only; prob_emo (eval/preds) stays unadjusted.
+            loss_emo = loss_function_emo(F.log_softmax(logit_emo + la.to(logit_emo.device), -1), label_emo)
+        else:
+            loss_emo = loss_function_emo(prob_emo, label_emo)
         prob_sen = F.log_softmax(logit_sen, -1)
         loss_sen = loss_function_sen(prob_sen, label_sen)
         prob_sft = F.log_softmax(logit_sft, -1)

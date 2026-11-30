@@ -85,3 +85,13 @@ Total about 62 runs. At about 25 min per run on shared GPUs and 8 workers, the n
 | T0 + 2 h | First 3-seed results for C trend, F and A. Prasanna and Soma queue their 5-seed runs |
 | T0 + 4 h | All night runs done; run the summary and ensemble script |
 | Morning | Combo run if C and F both pass; final table and slides |
+
+## 7. Night 2 addendum (fixed before launch, 2026-11-30 ~20:15 IST)
+
+Aditya runs the remaining tracks from `GS_p9_aditya` (`scripts/p9_night2.jobs`, 43 runs, 6 workers),
+since F and A had not started. F code is Prasanna's (`--logit_adj`), ported unchanged.
+- F: τ 0.5 and 1.0, all 5 seeds × {clean, paper}. τ is picked by the **clean valid WF1 mean over 5 seeds**,
+  then the keep rule is applied to that τ only. The other τ is reported, not used.
+- A (`--branch_sd 1 --sd_tau 2`) 5 seeds × {clean, paper}; A + C clean, seeds 1/2/2024 (exploratory, n=3).
+- Baseline seeds 5, 6, 7, 8, 9 × {clean, paper}, only for a 10-model ensemble. Reported as an extra row
+  next to the 5-model ensemble; all 10 seeds are used, none dropped. Single-model means stay on seeds 1/2/2024/3/4.
