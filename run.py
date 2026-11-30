@@ -159,6 +159,10 @@ parser.add_argument('--logit_adj', type=float, default=0.0,
                     help='p9 F: add TAU*log(train class prior) to emotion logits in the training loss only (0 = off)')
 parser.add_argument('--rel_kd', type=float, default=0.0,
                     help='p7: weight delta of relational KD (per-dialogue cosine-similarity matrices of H vs teacher); 0 = off')
+parser.add_argument('--rel_kd_center', action='store_true',
+                    help='p8c: subtract the per-dialogue mean of H (student and teacher) before the cosine')
+parser.add_argument('--rel_kd_target', default='teacher', choices=['teacher', 'ones'],
+                    help="p8c: rel-KD target matrix; 'ones' = all-ones control (pushes H collinear, no teacher information)")
 parser.add_argument('--dump_teacher', default='',
                     help='p7: with --select_on valid, save teacher outputs on all train dialogues at the selected epoch')
 parser.add_argument('--save_logits', default='',
@@ -174,6 +178,10 @@ if args.no_seg:
 
 if (args.sft_soft > 0 or args.rel_kd > 0) and not args.teacher_path:
     parser.error('--sft_soft/--rel_kd need --teacher_path')
+if (args.rel_kd_center or args.rel_kd_target != 'teacher') and args.rel_kd <= 0:
+    parser.error('--rel_kd_center/--rel_kd_target need --rel_kd > 0')
+if args.rel_kd_center and args.rel_kd_target == 'ones':
+    parser.error('--rel_kd_center with --rel_kd_target ones is undefined (centred cosines cannot all be 1)')
 if args.dump_teacher and args.select_on != 'valid':
     parser.error('--dump_teacher needs --select_on valid (the teacher epoch must not be test-selected)')
 
@@ -417,7 +425,8 @@ def main(local_rank):
             weight=torch.tensor(weights, dtype=torch.float32, device=device))
 
     kd = {'depth_ce': args.depth_ce, 'sft_soft': args.sft_soft, 'sft_tau': args.sft_tau,
-          'sft_target': args.sft_target, 'rel_kd': args.rel_kd}
+          'sft_target': args.sft_target, 'rel_kd': args.rel_kd,
+          'rel_kd_center': args.rel_kd_center, 'rel_kd_target': args.rel_kd_target}
     if args.logit_adj > 0:
         ds = train_loader.dataset
         train_idx = sorted(set(train_loader.sampler))
