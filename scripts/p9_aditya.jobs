@@ -1,0 +1,26 @@
+p9_base_clean_seed1|--seed 1 --clean_valid --select_on valid --save_logits results/logits/p9_base_clean_seed1.npz
+p9_base_paper_seed1|--seed 1 --save_logits results/logits/p9_base_paper_seed1.npz
+p9_rel1000_clean_seed1|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed1.pk --seed 1 --clean_valid --select_on valid --save_logits results/logits/p9_rel1000_clean_seed1.npz
+p9_rel1000_paper_seed1|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed1.pk --seed 1 --save_logits results/logits/p9_rel1000_paper_seed1.npz
+p9_base_clean_seed2|--seed 2 --clean_valid --select_on valid --save_logits results/logits/p9_base_clean_seed2.npz
+p9_base_paper_seed2|--seed 2 --save_logits results/logits/p9_base_paper_seed2.npz
+p9_rel1000_clean_seed2|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2.pk --seed 2 --clean_valid --select_on valid --save_logits results/logits/p9_rel1000_clean_seed2.npz
+p9_rel1000_paper_seed2|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2.pk --seed 2 --save_logits results/logits/p9_rel1000_paper_seed2.npz
+p9_base_clean_seed2024|--seed 2024 --clean_valid --select_on valid --save_logits results/logits/p9_base_clean_seed2024.npz
+p9_base_paper_seed2024|--seed 2024 --save_logits results/logits/p9_base_paper_seed2024.npz
+p9_rel1000_clean_seed2024|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2024.pk --seed 2024 --clean_valid --select_on valid --save_logits results/logits/p9_rel1000_clean_seed2024.npz
+p9_rel1000_paper_seed2024|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2024.pk --seed 2024 --save_logits results/logits/p9_rel1000_paper_seed2024.npz
+p9_base_clean_seed3|--seed 3 --clean_valid --select_on valid --save_logits results/logits/p9_base_clean_seed3.npz
+p9_base_paper_seed3|--seed 3 --save_logits results/logits/p9_base_paper_seed3.npz
+p9_rel1000_clean_seed3|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed3.pk --seed 3 --clean_valid --select_on valid --save_logits results/logits/p9_rel1000_clean_seed3.npz
+p9_rel1000_paper_seed3|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed3.pk --seed 3 --save_logits results/logits/p9_rel1000_paper_seed3.npz
+p9_base_clean_seed4|--seed 4 --clean_valid --select_on valid --save_logits results/logits/p9_base_clean_seed4.npz
+p9_base_paper_seed4|--seed 4 --save_logits results/logits/p9_base_paper_seed4.npz
+p9_rel1000_clean_seed4|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed4.pk --seed 4 --clean_valid --select_on valid --save_logits results/logits/p9_rel1000_clean_seed4.npz
+p9_rel1000_paper_seed4|--rel_kd 1000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed4.pk --seed 4 --save_logits results/logits/p9_rel1000_paper_seed4.npz
+p9_rel300_clean_seed1|--rel_kd 300 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed1.pk --seed 1 --clean_valid --select_on valid --save_logits results/logits/p9_rel300_clean_seed1.npz
+p9_rel3000_clean_seed1|--rel_kd 3000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed1.pk --seed 1 --clean_valid --select_on valid --save_logits results/logits/p9_rel3000_clean_seed1.npz
+p9_rel300_clean_seed2|--rel_kd 300 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2.pk --seed 2 --clean_valid --select_on valid --save_logits results/logits/p9_rel300_clean_seed2.npz
+p9_rel3000_clean_seed2|--rel_kd 3000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2.pk --seed 2 --clean_valid --select_on valid --save_logits results/logits/p9_rel3000_clean_seed2.npz
+p9_rel300_clean_seed2024|--rel_kd 300 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2024.pk --seed 2024 --clean_valid --select_on valid --save_logits results/logits/p9_rel300_clean_seed2024.npz
+p9_rel3000_clean_seed2024|--rel_kd 3000 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2024.pk --seed 2024 --clean_valid --select_on valid --save_logits results/logits/p9_rel3000_clean_seed2024.npz

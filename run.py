@@ -159,6 +159,8 @@ parser.add_argument('--rel_kd', type=float, default=0.0,
                     help='p7: weight delta of relational KD (per-dialogue cosine-similarity matrices of H vs teacher); 0 = off')
 parser.add_argument('--dump_teacher', default='',
                     help='p7: with --select_on valid, save teacher outputs on all train dialogues at the selected epoch')
+parser.add_argument('--save_logits', default='',
+                    help='p9: save test emotion softmax, labels and utterance ids at the selected epoch (.npz)')
 parser.add_argument('--out_json', default='',
                     help='if set, write the selected-epoch result (valid and test, per class) to this file')
 
@@ -430,6 +432,7 @@ def main(local_rank):
     all_f1_emo, all_acc_emo, all_loss = [], [], []
     all_f1_sen, all_acc_sen = [], []
     sel = None  # result at the epoch chosen by --select_on valid
+    best_keep = None  # p9 --save_logits: test softmax at the selected epoch
     all_f1_sft, all_acc_sft = [], []
 
     for epoch in range(n_epochs):
@@ -500,6 +503,7 @@ def main(local_rank):
 
         if local_rank == 0:
             test_stats = {}
+            test_keep = {} if args.save_logits else None
             test_loss, test_label_emo, test_pred_emo, test_acc_emo, test_f1_emo, test_label_sen, test_pred_sen, test_acc_sen, test_f1_sen, test_acc_sft, test_f1_sft, _, test_initial_feats, test_extracted_feats = train_or_eval_model(
                 model,
                 loss_function_emo,
@@ -519,6 +523,7 @@ def main(local_rank):
                 args.shift_win,
                 kd=kd,
                 stats=test_stats,
+                keep=test_keep,
             )
 
             all_f1_emo.append(test_f1_emo)
@@ -572,12 +577,14 @@ def main(local_rank):
                     best_f1_emo = test_f1_emo
                     best_f1_sen = test_f1_sen
                     best_label_emo, best_pred_emo = test_label_emo, test_pred_emo
+                    best_keep = test_keep
                     best_label_sen, best_pred_sen = test_label_sen, test_pred_sen
             elif args.classify == 'emotion':
                 if best_f1_emo == None or best_f1_emo < test_f1_emo:
                     best_f1_emo = test_f1_emo
                     best_f1_sen = test_f1_sen
                     best_label_emo, best_pred_emo = test_label_emo, test_pred_emo
+                    best_keep = test_keep
                     best_label_sen, best_pred_sen = test_label_sen, test_pred_sen
 
             elif args.classify == 'sentiment':
@@ -585,6 +592,7 @@ def main(local_rank):
                     best_f1_emo = test_f1_emo
                     best_f1_sen = test_f1_sen
                     best_label_emo, best_pred_emo = test_label_emo, test_pred_emo
+                    best_keep = test_keep
                     best_label_sen, best_pred_sen = test_label_sen, test_pred_sen
 
             if (epoch + 1) % 10 == 0:
@@ -645,6 +653,11 @@ def main(local_rank):
                                'test_per_class_f1': f1_score(
                                    best_label_emo, best_pred_emo, average=None,
                                    labels=list(range(n_classes_emo)), zero_division=0).tolist()}, f)
+        if args.save_logits and best_keep is not None:
+            os.makedirs(os.path.dirname(args.save_logits) or '.', exist_ok=True)
+            np.savez(args.save_logits, prob=best_keep['prob'].astype(np.float32),
+                     label=best_keep['label'], uid=best_keep['uid'])
+            print(f'saved logits: {args.save_logits} ({len(best_keep["uid"])} utterances)')
         if teacher_dump is not None:
             os.makedirs(os.path.dirname(args.dump_teacher) or '.', exist_ok=True)
             with open(args.dump_teacher, 'wb') as f:

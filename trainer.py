@@ -44,9 +44,11 @@ def train_or_eval_model(
     shift_win=5,
     kd=None,
     stats=None,
+    keep=None,
 ):
     # kd (p6/p7, all optional): depth_ce, teacher {vid: {'sen','emo','H'}}, sft_soft,
     # sft_tau, sft_target, rel_kd. stats: dict filled with per-exit eval metrics.
+    # keep (p9, optional): dict filled with 'prob' (N, C emotion softmax) and 'uid' (vid_index per utterance).
     kd = kd or {}
     teacher = kd.get('teacher') if train else None
     exit_preds = []
@@ -149,6 +151,10 @@ def train_or_eval_model(
             NotImplementedError
 
         preds_emo.append(torch.argmax(prob_emo, 1).cpu().numpy())
+        if keep is not None:
+            keep.setdefault('prob', []).append(prob_emo.detach().exp().cpu().numpy())
+            keep.setdefault('uid', []).extend(
+                f'{v}_{i}' for v, n in zip(data[-1], dia_lengths) for i in range(n))
         labels_emo.append(label_emo.cpu().numpy())
         preds_sen.append(torch.argmax(prob_sen, 1).cpu().numpy())
         labels_sen.append(label_sen.cpu().numpy())
@@ -182,6 +188,10 @@ def train_or_eval_model(
         labels_sft = np.concatenate(labels_sft)
 
         extracted_feats = np.concatenate(extracted_feats)
+        if keep is not None:
+            keep['prob'] = np.concatenate(keep['prob'])
+            keep['uid'] = np.array(keep['uid'])
+            keep['label'] = labels_emo
         if stats is not None and exit_preds:
             ep = np.concatenate(exit_preds, axis=1)
             stats['exit_f1'] = [round(f1_score(labels_emo, e, average='weighted') * 100, 2) for e in ep]
