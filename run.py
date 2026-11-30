@@ -155,6 +155,8 @@ parser.add_argument('--sft_soft', type=float, default=0.0,
 parser.add_argument('--sft_tau', type=float, default=2.0, help='p7: temperature on teacher sentiment logits')
 parser.add_argument('--sft_target', default='differ', choices=['differ', 'ordinal'],
                     help='p7: soft shift target, P(sentiments differ) or ordinal distance of expected sentiment')
+parser.add_argument('--logit_adj', type=float, default=0.0,
+                    help='p9 F: add TAU*log(train class prior) to emotion logits in the training loss only (0 = off)')
 parser.add_argument('--rel_kd', type=float, default=0.0,
                     help='p7: weight delta of relational KD (per-dialogue cosine-similarity matrices of H vs teacher); 0 = off')
 parser.add_argument('--dump_teacher', default='',
@@ -416,6 +418,16 @@ def main(local_rank):
 
     kd = {'depth_ce': args.depth_ce, 'sft_soft': args.sft_soft, 'sft_tau': args.sft_tau,
           'sft_target': args.sft_target, 'rel_kd': args.rel_kd}
+    if args.logit_adj > 0:
+        ds = train_loader.dataset
+        train_idx = sorted(set(train_loader.sampler))
+        counts = np.bincount(
+            np.concatenate([np.asarray(ds.labels_emotion[ds.keys[i]]) for i in train_idx]),
+            minlength=n_classes_emo).astype(np.float64)
+        prior = counts / counts.sum()
+        kd['logit_adj_shift'] = torch.tensor(args.logit_adj * np.log(prior), dtype=torch.float32)
+        print('logit_adj: tau {}, counts {}, shift {}'.format(
+            args.logit_adj, counts.astype(int).tolist(), np.round(kd['logit_adj_shift'].numpy(), 3).tolist()))
     if args.teacher_path:
         with open(args.teacher_path, 'rb') as f:
             kd['teacher'] = pk.load(f)
