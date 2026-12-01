@@ -1,0 +1,10 @@
+p10_Ekd_clean_seed1|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed1.pk --seed 1 --clean_valid --select_on valid --save_logits results/logits/p10_Ekd_clean_seed1.npz
+p10_Ekd_paper_seed1|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed1.pk --seed 1 --save_logits results/logits/p10_Ekd_paper_seed1.npz
+p10_Ekd_clean_seed2|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2.pk --seed 2 --clean_valid --select_on valid --save_logits results/logits/p10_Ekd_clean_seed2.npz
+p10_Ekd_paper_seed2|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2.pk --seed 2 --save_logits results/logits/p10_Ekd_paper_seed2.npz
+p10_Ekd_clean_seed2024|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2024.pk --seed 2024 --clean_valid --select_on valid --save_logits results/logits/p10_Ekd_clean_seed2024.npz
+p10_Ekd_paper_seed2024|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed2024.pk --seed 2024 --save_logits results/logits/p10_Ekd_paper_seed2024.npz
+p10_Ekd_clean_seed3|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed3.pk --seed 3 --clean_valid --select_on valid --save_logits results/logits/p10_Ekd_clean_seed3.npz
+p10_Ekd_paper_seed3|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed3.pk --seed 3 --save_logits results/logits/p10_Ekd_paper_seed3.npz
+p10_Ekd_clean_seed4|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed4.pk --seed 4 --clean_valid --select_on valid --save_logits results/logits/p10_Ekd_clean_seed4.npz
+p10_Ekd_paper_seed4|--graph_free --emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p6/teachers/p6_base_clean_seed4.pk --seed 4 --save_logits results/logits/p10_Ekd_paper_seed4.npz

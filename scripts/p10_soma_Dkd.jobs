@@ -1,0 +1,10 @@
+p10_Dkd_clean_seed1|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed1.pk --seed 1 --clean_valid --select_on valid --save_logits results/logits/p10_Dkd_clean_seed1.npz
+p10_Dkd_paper_seed1|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed1.pk --seed 1 --save_logits results/logits/p10_Dkd_paper_seed1.npz
+p10_Dkd_clean_seed2|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed2.pk --seed 2 --clean_valid --select_on valid --save_logits results/logits/p10_Dkd_clean_seed2.npz
+p10_Dkd_paper_seed2|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed2.pk --seed 2 --save_logits results/logits/p10_Dkd_paper_seed2.npz
+p10_Dkd_clean_seed2024|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed2024.pk --seed 2024 --clean_valid --select_on valid --save_logits results/logits/p10_Dkd_clean_seed2024.npz
+p10_Dkd_paper_seed2024|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed2024.pk --seed 2024 --save_logits results/logits/p10_Dkd_paper_seed2024.npz
+p10_Dkd_clean_seed3|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed3.pk --seed 3 --clean_valid --select_on valid --save_logits results/logits/p10_Dkd_clean_seed3.npz
+p10_Dkd_paper_seed3|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed3.pk --seed 3 --save_logits results/logits/p10_Dkd_paper_seed3.npz
+p10_Dkd_clean_seed4|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed4.pk --seed 4 --clean_valid --select_on valid --save_logits results/logits/p10_Dkd_clean_seed4.npz
+p10_Dkd_paper_seed4|--emo_kd 1.0 --emo_kd_tau 2 --teacher_path /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed4.pk --seed 4 --save_logits results/logits/p10_Dkd_paper_seed4.npz

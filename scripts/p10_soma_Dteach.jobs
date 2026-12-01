@@ -1,0 +1,10 @@
+p10_Dteach_clean_seed1|--win -1 -1 --seed 1 --clean_valid --select_on valid --dump_teacher /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed1.pk --save_logits results/logits/p10_Dteach_clean_seed1.npz
+p10_Dteach_paper_seed1|--win -1 -1 --seed 1 --save_logits results/logits/p10_Dteach_paper_seed1.npz
+p10_Dteach_clean_seed2|--win -1 -1 --seed 2 --clean_valid --select_on valid --dump_teacher /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed2.pk --save_logits results/logits/p10_Dteach_clean_seed2.npz
+p10_Dteach_paper_seed2|--win -1 -1 --seed 2 --save_logits results/logits/p10_Dteach_paper_seed2.npz
+p10_Dteach_clean_seed2024|--win -1 -1 --seed 2024 --clean_valid --select_on valid --dump_teacher /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed2024.pk --save_logits results/logits/p10_Dteach_clean_seed2024.npz
+p10_Dteach_paper_seed2024|--win -1 -1 --seed 2024 --save_logits results/logits/p10_Dteach_paper_seed2024.npz
+p10_Dteach_clean_seed3|--win -1 -1 --seed 3 --clean_valid --select_on valid --dump_teacher /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed3.pk --save_logits results/logits/p10_Dteach_clean_seed3.npz
+p10_Dteach_paper_seed3|--win -1 -1 --seed 3 --save_logits results/logits/p10_Dteach_paper_seed3.npz
+p10_Dteach_clean_seed4|--win -1 -1 --seed 4 --clean_valid --select_on valid --dump_teacher /DATA/rashmi_2521cs34/GS_p10_soma/teachers/p10_Dteach_seed4.pk --save_logits results/logits/p10_Dteach_clean_seed4.npz
+p10_Dteach_paper_seed4|--win -1 -1 --seed 4 --save_logits results/logits/p10_Dteach_paper_seed4.npz
