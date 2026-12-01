@@ -176,7 +176,12 @@ parser.add_argument('--save_logits', default='',
 parser.add_argument('--out_json', default='',
                     help='if set, write the selected-epoch result (valid and test, per class) to this file')
 
+parser.add_argument('--graph_free', action='store_true', default=False,
+                    help='p10 E: skip the three heterogeneous graph convolutions (same as --heter_n_layers 0 0 0 with no graph built)')
+
 args = parser.parse_args()
+if args.graph_free:
+    args.heter_n_layers = [0, 0, 0]
 set_seed(args.seed)
 
 if args.no_seg:
@@ -347,6 +352,7 @@ def main(local_rank):
     seed_everything()
     model = GraphSmile(args, embedding_dims, n_classes_emo)
 
+    print('trainable parameters: {}'.format(sum(p.numel() for p in model.parameters() if p.requires_grad)))
     device = torch.device('cuda', local_rank) if cuda else torch.device('cpu')
     model = model.to(device)
     model = DDP(

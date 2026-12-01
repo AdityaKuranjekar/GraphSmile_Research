@@ -31,6 +31,9 @@ class HeterGConv_Edge(torch.nn.Module):
     def forward(self, feature_tuple, dia_lens, win_p, win_f, edge_index=None):
 
         num_modal = len(feature_tuple)
+        if self.num_layers == 0:  # p10 graph-free: no graph, features go straight to fusion
+            self.partials = None
+            return tuple(feature_tuple), edge_index
         feature = torch.cat(feature_tuple, dim=0)
 
         if edge_index is None:
