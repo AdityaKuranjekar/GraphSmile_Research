@@ -176,6 +176,17 @@ def train_or_eval_model(
             loss = loss + sd_loss
         if train and rel_loss is not None:
             loss = loss + rel_loss
+        if teacher is not None and kd.get('emo_kd', 0.0) > 0:
+            # p10 Step 0: KD on emotion logits. KL(softmax(t/T) || softmax(s/T)) summed over classes, times T^2,
+            # per utterance; emo_kd_w (optional) multiplies each term by the weight of its true class.
+            T = kd.get('emo_kd_tau', 2.0)
+            t_emo = torch.cat([torch.as_tensor(teacher[v]['emo'][:n]) for v, n in zip(data[-1], dia_lengths)]).float().to(logit_emo.device)
+            lp_t, lp_s = F.log_softmax(t_emo / T, -1), F.log_softmax(logit_emo / T, -1)
+            kl = (lp_t.exp() * (lp_t - lp_s)).sum(-1) * T * T
+            w = kd.get('emo_kd_w')
+            if w is not None:
+                kl = kl * w.to(kl.device)[label_emo]
+            loss = loss + kd['emo_kd'] * kl.mean()
         if 'exit_logits' in extras:
             if train and kd.get('depth_ce', 0.0) > 0:
                 ce = sum(loss_function_emo(F.log_softmax(z, -1), label_emo)
