@@ -163,6 +163,12 @@ parser.add_argument('--rel_kd_center', action='store_true',
                     help='p8c: subtract the per-dialogue mean of H (student and teacher) before the cosine')
 parser.add_argument('--rel_kd_target', default='teacher', choices=['teacher', 'ones'],
                     help="p8c: rel-KD target matrix; 'ones' = all-ones control (pushes H collinear, no teacher information)")
+parser.add_argument('--emo_kd', type=float, default=0.0,
+                    help='p10 Step 0: weight W of KD on teacher emotion logits (KL at temperature T, times T^2); 0 = off')
+parser.add_argument('--emo_kd_tau', type=float, default=2.0, help='p10: temperature T of the emotion KD')
+parser.add_argument('--emo_kd_cw', action='store_true', default=False,
+                    help='p10 F-KD: weight each utterance KD term by inverse class frequency of its true label '
+                         '(N / (K n_c), normalised to mean 1)')
 parser.add_argument('--dump_teacher', default='',
                     help='p7: with --select_on valid, save teacher outputs on all train dialogues at the selected epoch')
 parser.add_argument('--save_logits', default='',
@@ -182,6 +188,10 @@ if (args.rel_kd_center or args.rel_kd_target != 'teacher') and args.rel_kd <= 0:
     parser.error('--rel_kd_center/--rel_kd_target need --rel_kd > 0')
 if args.rel_kd_center and args.rel_kd_target == 'ones':
     parser.error('--rel_kd_center with --rel_kd_target ones is undefined (centred cosines cannot all be 1)')
+if args.emo_kd > 0 and not args.teacher_path:
+    parser.error('--emo_kd needs --teacher_path')
+if args.emo_kd_cw and args.emo_kd <= 0:
+    parser.error('--emo_kd_cw needs --emo_kd > 0')
 if args.dump_teacher and args.select_on != 'valid':
     parser.error('--dump_teacher needs --select_on valid (the teacher epoch must not be test-selected)')
 
@@ -437,6 +447,20 @@ def main(local_rank):
         kd['logit_adj_shift'] = torch.tensor(args.logit_adj * np.log(prior), dtype=torch.float32)
         print('logit_adj: tau {}, counts {}, shift {}'.format(
             args.logit_adj, counts.astype(int).tolist(), np.round(kd['logit_adj_shift'].numpy(), 3).tolist()))
+    if args.emo_kd > 0:
+        kd['emo_kd'], kd['emo_kd_tau'] = args.emo_kd, args.emo_kd_tau
+        if args.emo_kd_cw:
+            ds = train_loader.dataset
+            train_idx = sorted(set(train_loader.sampler))
+            counts = np.bincount(
+                np.concatenate([np.asarray(ds.labels_emotion[ds.keys[i]]) for i in train_idx]),
+                minlength=n_classes_emo).astype(np.float64)
+            w = counts.sum() / (n_classes_emo * counts)  # N / (K * n_c), as --class_weight
+            w = w / w.mean()
+            kd['emo_kd_w'] = torch.tensor(w, dtype=torch.float32)
+            print('emo_kd_cw: counts {}, weights (mean 1) {}'.format(
+                counts.astype(int).tolist(), np.round(w, 3).tolist()))
+        print('emo_kd: W {}, tau {}, cw {}'.format(args.emo_kd, args.emo_kd_tau, args.emo_kd_cw))
     if args.teacher_path:
         with open(args.teacher_path, 'rb') as f:
             kd['teacher'] = pk.load(f)
