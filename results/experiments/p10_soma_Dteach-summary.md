@@ -1,4 +1,4 @@
-# p10_soma_Dteach summary (collected 2026-12-01 15:21)
+# p10_soma_Dteach summary (collected 2026-12-01 15:24)
 
 | config | n | valid WF1 | test WF1 | test Acc | macro F1 | Happy F1 |
 |---|---|---|---|---|---|---|
