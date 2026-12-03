@@ -52,6 +52,7 @@ def train_or_eval_model(
     kd = kd or {}
     teacher = kd.get('teacher') if train else None
     exit_preds = []
+    aux_terms = {}  # p11: mean of each active auxiliary loss term, printed per train epoch
     losses, preds_emo, labels_emo = [], [], []
     preds_sft, labels_sft = [], []
     preds_sen, labels_sen = [], []
@@ -174,8 +175,10 @@ def train_or_eval_model(
         labels_sft.append(label_sft.cpu().numpy())
         if train and sd_loss is not None:
             loss = loss + sd_loss
+            aux_terms.setdefault('sd', []).append(sd_loss.item())
         if train and rel_loss is not None:
             loss = loss + rel_loss
+            aux_terms.setdefault('rel_kd', []).append(rel_loss.item())
         if teacher is not None and kd.get('emo_kd', 0.0) > 0:
             # p10 Step 0: KD on emotion logits. KL(softmax(t/T) || softmax(s/T)) summed over classes, times T^2,
             # per utterance; emo_kd_w (optional) multiplies each term by the weight of its true class.
@@ -187,11 +190,13 @@ def train_or_eval_model(
             if w is not None:
                 kl = kl * w.to(kl.device)[label_emo]
             loss = loss + kd['emo_kd'] * kl.mean()
+            aux_terms.setdefault('emo_kd', []).append((kd['emo_kd'] * kl.mean()).item())
         if 'exit_logits' in extras:
             if train and kd.get('depth_ce', 0.0) > 0:
                 ce = sum(loss_function_emo(F.log_softmax(z, -1), label_emo)
                          for z in extras['exit_logits']) / len(extras['exit_logits'])
                 loss = loss + kd['depth_ce'] * ce
+                aux_terms.setdefault('depth_ce', []).append((kd['depth_ce'] * ce).item())
             if not train:
                 exit_preds.append(extras['exit_logits'].argmax(-1).cpu().numpy())  # (K, N)
         losses.append(loss.item())
@@ -231,6 +236,8 @@ def train_or_eval_model(
 
     extracted_feats = np.array(extracted_feats)
 
+    if aux_terms:
+        print('AUX_TERMS epoch {} '.format(epoch) + ' '.join('{}={:.4f}'.format(k, np.mean(v)) for k, v in aux_terms.items()))
     avg_loss = round(np.sum(losses) / len(losses), 4)
     avg_acc_emo = round(accuracy_score(labels_emo, preds_emo) * 100, 2)
     avg_f1_emo = round(
