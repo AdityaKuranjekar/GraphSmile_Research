@@ -1,0 +1,1 @@
+{"protocol": "paper", "seed": 1, "test_f1_emo": 19.94, "test_acc_emo": 28.22, "epoch_best_f1": 108, "test_acc_at_best_f1": 27.42, "test_per_class_f1": [0.0, 0.3803680981595092, 0.07371007371007371, 0.5269016697588126, 0.0, 0.2952318745917701]}
