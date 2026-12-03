@@ -11,7 +11,7 @@ Clean = `--clean_valid --select_on valid`; paper = default protocol, test-select
 | Method | Full Acc | Full WF1 | No Textual Acc | No Textual WF1 | No Visual Acc | No Visual WF1 | No Acoustic Acc | No Acoustic WF1 | Text-only Acc | Text-only WF1 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | *Paper GraphSmile (reference)* | 72.77 | 72.81 | 55.7 | 54.23 | 71.29 | 71.23 | 68.45 | 68.26 | — | — |
-| Baseline (ours) | 68.65±1.21 | 68.26±0.94 | … | … | … | … | … | … | … | … |
+| Baseline (ours) | 68.65±1.21 | 68.26±0.94 | 53.73±2.96 (2) | 52.49±4.23 (2) | 68.79±1.09 (2) | 68.32±0.40 (2) | 67.04±0.00 (1) | 66.97±0.00 (1) | 65.68±0.00 (1) | 65.24±0.00 (1) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A  Branch SD | 68.23±1.37 | 67.13±1.09 | … | … | … | … | … | … | N/A | N/A |
 | B  Depth SD | 68.54±0.90 | 68.19±0.64 | … | … | … | … | … | … | … | … |
@@ -24,7 +24,7 @@ Clean = `--clean_valid --select_on valid`; paper = default protocol, test-select
 
 | Method | Full Acc | Full WF1 | No Textual Acc | No Textual WF1 | No Visual Acc | No Visual WF1 | No Acoustic Acc | No Acoustic WF1 | Text-only Acc | Text-only WF1 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Baseline (ours) | 68.65±1.21 | 68.26±0.94 | … | … | … | … | … | … | … | … |
+| Baseline (ours) | 68.65±1.21 | 68.26±0.94 | 53.73±2.96 (2) | 52.49±4.23 (2) | 68.79±1.09 (2) | 68.32±0.40 (2) | 67.04±0.00 (1) | 66.97±0.00 (1) | 65.68±0.00 (1) | 65.24±0.00 (1) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A  Branch SD | 68.23±1.37 | 67.13±1.09 | … | … | … | … | … | … | N/A | N/A |
 | A+B | 67.92±1.53 (3) | 67.21±1.91 (3) | … | … | … | … | … | … | N/A | N/A |
@@ -37,7 +37,7 @@ Clean = `--clean_valid --select_on valid`; paper = default protocol, test-select
 | Method | gap_T (No Text.) | Δ vs base | down k/n | gap_V (No Vis.) | Δ vs base | down k/n | gap_A (No Ac.) | Δ vs base | down k/n | tva WF1 Δ | Verdict (gap_T) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | *Paper GraphSmile (reference)* | 18.58 | | | 1.58 | | | 4.55 | | | | |
-| Baseline (ours) | … | | | … | | | … | | |  |  |
+| Baseline (ours) | 15.10±5.08 | | | -0.73±1.25 | | | 1.22±0.00 | | |  |  |
 | A  Branch SD | … | | | … | | | … | | |  |  |
 | B  Depth SD | … | | | … | | | … | | |  |  |
 | C  Relational KD | … | | | … | | | … | | |  |  |
@@ -50,7 +50,7 @@ Clean = `--clean_valid --select_on valid`; paper = default protocol, test-select
 | Method | gap_T (No Text.) | Δ vs base | down k/n | gap_V (No Vis.) | Δ vs base | down k/n | gap_A (No Ac.) | Δ vs base | down k/n | tva WF1 Δ | Verdict (gap_T) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | *Paper GraphSmile (reference)* | 18.58 | | | 1.58 | | | 4.55 | | | | |
-| Baseline (ours) | … | | | … | | | … | | |  |  |
+| Baseline (ours) | 15.10±5.08 | | | -0.73±1.25 | | | 1.22±0.00 | | |  |  |
 | A  Branch SD | … | | | … | | | … | | |  |  |
 | A+B | … | | | … | | | … | | |  |  |
 | A+B+C | … | | | … | | | … | | |  |  |
@@ -61,7 +61,7 @@ Clean = `--clean_valid --select_on valid`; paper = default protocol, test-select
 
 | Method | Full | No Textual | No Visual | No Acoustic | Text-only |
 |---|---|---|---|---|---|
-| Baseline (ours) | 45.62±4.17 | … | … | … | … |
+| Baseline (ours) | 45.62±4.17 | 41.25±2.63 (2) | 41.55±7.09 (2) | 53.70±0.00 (1) | 34.78±0.00 (1) |
 | A  Branch SD | 33.56±2.76 | … | … | … | N/A |
 | B  Depth SD | 45.73±5.54 | … | … | … | … |
 | C  Relational KD | 53.62±4.29 | … | … | … | … |
@@ -73,7 +73,7 @@ Clean = `--clean_valid --select_on valid`; paper = default protocol, test-select
 
 | Method | Full | No Textual | No Visual | No Acoustic | Text-only |
 |---|---|---|---|---|---|
-| Baseline (ours) | 45.62±4.17 | … | … | … | … |
+| Baseline (ours) | 45.62±4.17 | 41.25±2.63 (2) | 41.55±7.09 (2) | 53.70±0.00 (1) | 34.78±0.00 (1) |
 | A  Branch SD | 33.56±2.76 | … | … | … | N/A |
 | A+B | 40.21±9.37 (3) | … | … | … | N/A |
 | A+B+C | 38.26±7.86 (3) | … | … | … | N/A |
@@ -157,4 +157,4 @@ Clean = `--clean_valid --select_on valid`; paper = default protocol, test-select
 
 ## What this shows
 
-Runs in table: clean 41, paper 35 (cells with at least one seed counted per seed). Read the gap tables above; verdicts use only seeds that are in. (Facts to be filled in as the runs finish.)
+Runs in table: clean 47, paper 35 (cells with at least one seed counted per seed). Read the gap tables above; verdicts use only seeds that are in. (Facts to be filled in as the runs finish.)
