@@ -166,6 +166,8 @@ parser.add_argument('--rel_kd_target', default='teacher', choices=['teacher', 'o
 parser.add_argument('--emo_kd', type=float, default=0.0,
                     help='p10 Step 0: weight W of KD on teacher emotion logits (KL at temperature T, times T^2); 0 = off')
 parser.add_argument('--emo_kd_tau', type=float, default=2.0, help='p10: temperature T of the emotion KD')
+parser.add_argument('--emo_kd_std', action='store_true', default=False,
+                    help='p11: z-score teacher and student emotion logits per utterance before the KD (logit standardization)')
 parser.add_argument('--emo_kd_cw', action='store_true', default=False,
                     help='p10 F-KD: weight each utterance KD term by inverse class frequency of its true label '
                          '(N / (K n_c), normalised to mean 1)')
@@ -455,6 +457,7 @@ def main(local_rank):
             args.logit_adj, counts.astype(int).tolist(), np.round(kd['logit_adj_shift'].numpy(), 3).tolist()))
     if args.emo_kd > 0:
         kd['emo_kd'], kd['emo_kd_tau'] = args.emo_kd, args.emo_kd_tau
+        kd['emo_kd_std'] = args.emo_kd_std
         if args.emo_kd_cw:
             ds = train_loader.dataset
             train_idx = sorted(set(train_loader.sampler))

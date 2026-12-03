@@ -184,7 +184,13 @@ def train_or_eval_model(
             # per utterance; emo_kd_w (optional) multiplies each term by the weight of its true class.
             T = kd.get('emo_kd_tau', 2.0)
             t_emo = torch.cat([torch.as_tensor(teacher[v]['emo'][:n]) for v, n in zip(data[-1], dia_lengths)]).float().to(logit_emo.device)
-            lp_t, lp_s = F.log_softmax(t_emo / T, -1), F.log_softmax(logit_emo / T, -1)
+            s_emo = logit_emo
+            if kd.get('emo_kd_std', False):
+                # p11: logit standardization (Sun et al., CVPR 2024): z-score teacher and student logits per
+                # utterance before the temperature, so a teacher with very large logits does not dominate.
+                z = lambda x: (x - x.mean(-1, keepdim=True)) / (x.std(-1, keepdim=True) + 1e-7)
+                t_emo, s_emo = z(t_emo), z(logit_emo)
+            lp_t, lp_s = F.log_softmax(t_emo / T, -1), F.log_softmax(s_emo / T, -1)
             kl = (lp_t.exp() * (lp_t - lp_s)).sum(-1) * T * T
             w = kd.get('emo_kd_w')
             if w is not None:
