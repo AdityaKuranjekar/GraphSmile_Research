@@ -50,5 +50,8 @@ def stage(prot, seeds):
             for i in ['AB', 'ABC', 'ABCD', 'ABCDF']:
                 if not have(i, m, prot, s): out.append(job(i, m, prot, s))
 stage('clean', [1, 2, 2024]); stage('clean', [3, 4]); stage('paper', [1, 2, 2024, 3, 4])
-open('scripts/p11_all.jobs', 'w').write('\n'.join(out) + '\n')
+open('scripts/p11_all.jobs', 'w', newline='
+').write('
+'.join(out) + '
+')
 print(len(out), 'jobs')
