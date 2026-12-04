@@ -158,10 +158,66 @@ No Textual cells of D, F, A+B+C+D and A+B+C+D+F use `--emo_kd_std` (teacher and 
 
 ## What this shows
 
-The table contains 250 clean-protocol and 250 paper-protocol results. All applicable cells have five seeds. The paper protocol selects on test data, so its values are not unbiased estimates of generalization.
+The table contains 250 clean-protocol and 250 paper-protocol results. All applicable cells have five seeds. No idea or chain passes the pre-registered text-dominance criterion in either protocol.
 
-- **Clean protocol:** no tested idea or chain meets the pre-registered text-dominance criterion. The baseline gap_T is 13.04 WF1 points; all tested methods have a larger mean gap_T (15.84–20.26). Relational KD (C) improves full-modality WF1 by 1.17 points but increases gap_T by 3.27 points.
-- **Paper protocol:** no method meets the criterion. A+B reduces gap_T from 12.24 to 10.78 on all five seeds, but full-modality WF1 also falls by 2.56 points, so it fails the full criterion. A alone reduces the gap on 3/5 seeds and lowers full-modality WF1 by 1.73 points.
-- **Other modalities:** the clean baseline gap_V is -0.54 and gap_A is 2.88; the paper baseline gaps are 0.07 and 3.77 respectively. Under the paper protocol A+B reduces gap_A by 1.58 points on all five seeds, alongside the full-modality WF1 decrease noted above. These gaps are descriptive; the pre-registered verdict concerns gap_T.
+The paper's reference gap_T is 72.81 − 54.23 = 18.58. Our baseline gap_T is 13.04±3.50 under the clean protocol and 12.24±0.66 under the paper protocol; both are smaller than the paper reference.
 
-All comparisons are within IEMOCAP-6 and the stated protocols. No-text KD cells marked above use standardized logits, unlike the other modality cells.
+The following tables report every idea and cumulative chain row. A negative tva WF1 Δ means full-modality WF1 is lower than the baseline; the verdict also requires gap_T to decrease on at least four seeds. Gap_V and gap_A are descriptive and are not part of that verdict.
+
+### Clean: individual ideas
+
+| Method | gap_T (No Text.) | Δ vs base | down k/n | gap_V (No Vis.) | Δ vs base | down k/n | gap_A (No Ac.) | Δ vs base | down k/n | tva WF1 Δ | Verdict (gap_T) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| *Paper GraphSmile (reference)* | 18.58 | | | 1.58 | | | 4.55 | | | | |
+| Baseline (ours) | 13.04±3.50 | | | -0.54±1.61 | | | 2.88±2.33 | | |  |  |
+| A  Branch SD | 15.84±1.71 | +2.80 | 1/5 | -0.04±1.71 | +0.50 | 2/5 | 4.71±1.98 | +1.83 | 2/5 | -1.14 | no |
+| B  Depth SD | 17.34±1.66 | +4.30 | 0/5 | 0.69±0.83 | +1.22 | 1/5 | 3.26±1.73 | +0.38 | 3/5 | -0.08 | no |
+| C  Relational KD | 16.31±1.46 | +3.27 | 1/5 | 0.20±0.83 | +0.74 | 1/5 | 4.35±2.00 | +1.47 | 2/5 | +1.17 | no |
+| D  Full-context KD | 17.44±2.52 | +4.41 | 0/5 | 1.01±1.32 | +1.54 | 0/5 | 3.64±1.08 | +0.76 | 2/5 | +0.07 | no |
+| F  F-KD (class-weighted) | 18.79±4.36 | +5.75 | 0/5 | -0.76±1.25 | -0.22 | 3/5 | 4.25±0.93 | +1.37 | 2/5 | +0.07 | no |
+| Logit adj. | 16.14±5.79 | +3.10 | 1/5 | 0.85±1.15 | +1.39 | 1/5 | 4.10±1.88 | +1.22 | 2/5 | -0.06 | no |
+
+### Clean: cumulative chain
+
+| Method | gap_T (No Text.) | Δ vs base | down k/n | gap_V (No Vis.) | Δ vs base | down k/n | gap_A (No Ac.) | Δ vs base | down k/n | tva WF1 Δ | Verdict (gap_T) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| *Paper GraphSmile (reference)* | 18.58 | | | 1.58 | | | 4.55 | | | | |
+| Baseline (ours) | 13.04±3.50 | | | -0.54±1.61 | | | 2.88±2.33 | | |  |  |
+| A  Branch SD | 15.84±1.71 | +2.80 | 1/5 | -0.04±1.71 | +0.50 | 2/5 | 4.71±1.98 | +1.83 | 2/5 | -1.14 | no |
+| A+B | 15.87±4.53 | +2.83 | 1/5 | -0.08±1.10 | +0.46 | 1/5 | 4.06±1.38 | +1.18 | 2/5 | -0.93 | no |
+| A+B+C | 16.74±1.72 | +3.70 | 1/5 | -0.75±2.18 | -0.21 | 3/5 | 4.70±2.92 | +1.82 | 2/5 | -1.00 | no |
+| A+B+C+D | 18.91±3.37 | +5.87 | 0/5 | 0.70±0.80 | +1.24 | 1/5 | 5.33±1.60 | +2.45 | 1/5 | +0.62 | no |
+| A+B+C+D+F | 20.26±3.96 | +7.22 | 0/5 | 0.68±1.66 | +1.22 | 1/5 | 4.87±1.65 | +1.99 | 2/5 | +0.20 | no |
+
+### Paper: individual ideas
+
+| Method | gap_T (No Text.) | Δ vs base | down k/n | gap_V (No Vis.) | Δ vs base | down k/n | gap_A (No Ac.) | Δ vs base | down k/n | tva WF1 Δ | Verdict (gap_T) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| *Paper GraphSmile (reference)* | 18.58 | | | 1.58 | | | 4.55 | | | | |
+| Baseline (ours) | 12.24±0.66 | | | 0.07±0.50 | | | 3.77±0.35 | | |  |  |
+| A  Branch SD | 11.60±0.86 | -0.64 | 3/5 | 0.18±0.84 | +0.11 | 3/5 | 3.18±0.90 | -0.59 | 4/5 | -1.73 | no |
+| B  Depth SD | 12.08±1.02 | -0.17 | 2/5 | 0.01±0.32 | -0.06 | 3/5 | 3.85±0.36 | +0.09 | 2/5 | -0.35 | no |
+| C  Relational KD | 15.82±3.43 | +3.58 | 0/5 | 0.19±0.69 | +0.13 | 2/5 | 3.48±1.44 | -0.28 | 3/5 | -0.65 | no |
+| D  Full-context KD | 14.23±2.02 | +1.99 | 0/5 | 0.34±0.71 | +0.27 | 1/5 | 3.58±0.29 | -0.19 | 3/5 | -1.23 | no |
+| F  F-KD (class-weighted) | 14.64±2.52 | +2.39 | 1/5 | 0.36±0.51 | +0.29 | 1/5 | 2.78±0.89 | -0.99 | 4/5 | -1.17 | no |
+| Logit adj. | 12.23±0.95 | -0.01 | 2/5 | -0.02±0.11 | -0.09 | 3/5 | 4.51±0.41 | +0.74 | 0/5 | -0.02 | no |
+
+### Paper: cumulative chain
+
+| Method | gap_T (No Text.) | Δ vs base | down k/n | gap_V (No Vis.) | Δ vs base | down k/n | gap_A (No Ac.) | Δ vs base | down k/n | tva WF1 Δ | Verdict (gap_T) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| *Paper GraphSmile (reference)* | 18.58 | | | 1.58 | | | 4.55 | | | | |
+| Baseline (ours) | 12.24±0.66 | | | 0.07±0.50 | | | 3.77±0.35 | | |  |  |
+| A  Branch SD | 11.60±0.86 | -0.64 | 3/5 | 0.18±0.84 | +0.11 | 3/5 | 3.18±0.90 | -0.59 | 4/5 | -1.73 | no |
+| A+B | 10.78±0.75 | -1.46 | 5/5 | -0.01±0.40 | -0.08 | 3/5 | 2.19±0.49 | -1.58 | 5/5 | -2.56 | no (gap down but tva WF1 lower) |
+| A+B+C | 13.40±1.94 | +1.16 | 2/5 | 0.43±0.54 | +0.36 | 2/5 | 4.70±0.70 | +0.93 | 0/5 | -1.58 | no |
+| A+B+C+D | 15.90±4.04 | +3.66 | 1/5 | 0.65±0.80 | +0.58 | 1/5 | 4.06±0.53 | +0.30 | 2/5 | -1.37 | no |
+| A+B+C+D+F | 16.38±4.02 | +4.14 | 1/5 | 0.48±0.81 | +0.41 | 2/5 | 3.65±1.00 | -0.12 | 3/5 | -1.54 | no |
+
+No-text students D, F, A+B+C+D and A+B+C+D+F used `--emo_kd_std` to standardize teacher and student logits. The no-text teachers' logits reached about 1000; plain KD collapsed these students to 18–26 WF1. The collapsed runs are retained in `results/experiments/p11raw/`.
+
+### Limitations
+
+- Results cover one dataset, IEMOCAP-6, and five seeds.
+- The clean protocol selects on validation data; the paper protocol selects on test data, so its results are not unbiased generalization estimates.
+- Ideas E and G were skipped by decision.
