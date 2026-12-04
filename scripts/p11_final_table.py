@@ -102,6 +102,15 @@ for prot, title in [('clean', 'Clean protocol'), ('paper', 'Paper protocol')]:
             '### Happy F1 (class 0), individual\n', happy_table(INDIV, prot),
             '### Happy F1 (class 0), chain\n', happy_table(CHAIN, prot)]
 n = counts()
-out.append(f'## What this shows\n\nRuns in table: clean {n["clean"]}, paper {n["paper"]} (cells with at least one seed counted per seed). Read the gap tables above; verdicts use only seeds that are in. (Facts to be filled in as the runs finish.)\n')
+out.append(f'''## What this shows
+
+The table contains {n["clean"]} clean-protocol and {n["paper"]} paper-protocol results. All applicable cells have five seeds. The paper protocol selects on test data, so its values are not unbiased estimates of generalization.
+
+- **Clean protocol:** no tested idea or chain meets the pre-registered text-dominance criterion. The baseline gap_T is 13.04 WF1 points; all tested methods have a larger mean gap_T (15.84–20.26). Relational KD (C) improves full-modality WF1 by 1.17 points but increases gap_T by 3.27 points.
+- **Paper protocol:** no method meets the criterion. A+B reduces gap_T from 12.24 to 10.78 on all five seeds, but full-modality WF1 also falls by 2.56 points, so it fails the full criterion. A alone reduces the gap on 3/5 seeds and lowers full-modality WF1 by 1.73 points.
+- **Other modalities:** the clean baseline gap_V is -0.54 and gap_A is 2.88; the paper baseline gaps are 0.07 and 3.77 respectively. Under the paper protocol A+B reduces gap_A by 1.58 points on all five seeds, alongside the full-modality WF1 decrease noted above. These gaps are descriptive; the pre-registered verdict concerns gap_T.
+
+All comparisons are within IEMOCAP-6 and the stated protocols. No-text KD cells marked above use standardized logits, unlike the other modality cells.
+''')
 open(R + 'p11-final-table.md', 'w', encoding='utf-8').write('\n'.join(out))
 print('written', n)
